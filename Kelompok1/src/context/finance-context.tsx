@@ -22,6 +22,7 @@ type AccountRow = AccountSettings & { role: Role };
 type FinanceContextValue = {
   transactions: Transaction[];
   addTransaction: (transaction: Omit<Transaction, 'id'>) => void;
+  deleteTransaction: (id: string) => void;
   anomalyStatuses: Record<string, AnomalyStatus>;
   setAnomalyStatus: (transactionId: string, status: AnomalyStatus) => void;
   getAccount: (role: Role) => AccountSettings;
@@ -87,6 +88,20 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     ).catch((error) => console.error('Gagal menyimpan transaksi ke SQLite:', error));
   }, [db]);
 
+  const deleteTransaction = useCallback((id: string) => {
+    setTransactions((current) => current.filter((t) => t.id !== id));
+    void db.runAsync('DELETE FROM transactions WHERE id = ?', id)
+      .catch((error) => console.error('Gagal menghapus transaksi dari SQLite:', error));
+    setAnomalyStatuses((current) => {
+      if (!(id in current)) return current;
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+    void db.runAsync('DELETE FROM anomaly_statuses WHERE transaction_id = ?', id)
+      .catch((error) => console.error('Gagal menghapus status anomali dari SQLite:', error));
+  }, [db]);
+
   const setAnomalyStatus = useCallback((transactionId: string, status: AnomalyStatus) => {
     setAnomalyStatuses((current) => ({ ...current, [transactionId]: status }));
     void db.runAsync('INSERT OR REPLACE INTO anomaly_statuses (transaction_id, status) VALUES (?, ?)', transactionId, status)
@@ -96,6 +111,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
   const value = useMemo<FinanceContextValue>(() => ({
     transactions,
     addTransaction,
+    deleteTransaction,
     anomalyStatuses,
     setAnomalyStatus,
     getAccount: (role) => accounts[role],
@@ -125,7 +141,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
       void db.runAsync('UPDATE accounts SET password = ? WHERE role = ?', newPassword, role).catch((error) => console.error('Gagal menyimpan password ke SQLite:', error));
       return true;
     },
-  }), [transactions, accounts, anomalyStatuses, addTransaction, setAnomalyStatus, db]);
+  }), [transactions, accounts, anomalyStatuses, addTransaction, deleteTransaction, setAnomalyStatus, db]);
 
   return (
     <FinanceContext.Provider value={value}>

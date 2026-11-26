@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Alert, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import { FinancePage, money } from './finance-ui';
@@ -8,7 +8,7 @@ import { useAppTheme } from '../context/theme-context';
 import { featureStyles as s } from '../../assets/styles/finance-features';
 
 export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
-  const { transactions } = useFinance();
+  const { transactions, deleteTransaction } = useFinance();
   const { colorScheme } = useAppTheme();
   const isDarkMode = colorScheme === 'dark';
   const [printing, setPrinting] = useState(false);
@@ -16,6 +16,7 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
   const [year, setYear] = useState(() => new Date().getFullYear());
   const [pickerYear, setPickerYear] = useState(() => new Date().getFullYear());
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'Pemasukan' | 'Pengeluaran'>('Pemasukan');
   const period = useMemo(() => new Date(year, month, 1), [year, month]);
   const periodLabel = formatPeriod(period);
   const openingBalance = useMemo(() => transactions.reduce((balance, item) => {
@@ -32,6 +33,22 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
   const expense = monthlyTransactions.filter(item => item.type === 'Pengeluaran').reduce((sum, item) => sum + item.amount, 0);
   const net = openingBalance + income - expense;
 
+  const incomeTransactions = useMemo(() => monthlyTransactions.filter(item => item.type === 'Pemasukan'), [monthlyTransactions]);
+  const expenseTransactions = useMemo(() => monthlyTransactions.filter(item => item.type === 'Pengeluaran'), [monthlyTransactions]);
+  const activeTransactions = activeTab === 'Pemasukan' ? incomeTransactions : expenseTransactions;
+
+  const confirmDelete = (id: string, source: string) => {
+    const message = `Hapus transaksi "${source}"?`;
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined' && window.confirm(message)) deleteTransaction(id);
+    } else {
+      Alert.alert('Hapus Transaksi', message, [
+        { text: 'Batal', style: 'cancel' },
+        { text: 'Hapus', style: 'destructive', onPress: () => deleteTransaction(id) },
+      ]);
+    }
+  };
+
   const downloadPdf = async () => {
     setPrinting(true);
     try {
@@ -47,6 +64,28 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
   const downloadButton = <Pressable accessibilityRole="button" accessibilityLabel="Unduh laporan keuangan dalam PDF" disabled={printing} onPress={downloadPdf} style={[s.reportDownload, isDarkMode && s.reportDownloadDark, printing && s.reportDownloadDisabled]}>
     <Text style={[s.reportDownloadText, isDarkMode && s.reportDownloadTextDark]}>{printing ? 'PDF...' : 'Unduh PDF'}</Text>
   </Pressable>;
+
+  const renderHistoryItem = ({ item }: { item: Transaction }) => (
+    <View style={hs.historyRow}>
+      <View style={hs.historyInfo}>
+        <Text style={hs.historySource} numberOfLines={1}>{item.source}</Text>
+        <Text style={hs.historyDate}>{item.date}</Text>
+        {item.description ? <Text style={hs.historyDesc} numberOfLines={1}>{item.description}</Text> : null}
+      </View>
+      <Text style={[hs.historyAmount, item.type === 'Pemasukan' ? hs.historyAmountIncome : hs.historyAmountExpense]}>
+        {item.type === 'Pemasukan' ? '+' : '-'}{money(item.amount)}
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Hapus transaksi ${item.source}`}
+        onPress={() => confirmDelete(item.id, item.source)}
+        hitSlop={8}
+        style={({ pressed }) => [hs.deleteButton, pressed && { opacity: 0.6 }]}
+      >
+        <Ionicons name="trash-outline" size={18} color="#D76E72" />
+      </Pressable>
+    </View>
+  );
 
   return <FinancePage title="Laporan Keuangan" role={role} headerAction={role === 'admin' ? undefined : downloadButton}>
     <Text style={s.reportPeriodLabel}>Periode</Text>
@@ -111,6 +150,40 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
           <Ionicons name="share-outline" size={18} color="#D5B05F" />
           <Text style={styles.adminExportText}>{printing ? 'Menyiapkan...' : 'Export'}</Text>
         </Pressable>
+
+        {/* ===== History Tables ===== */}
+        <View style={hs.historySection}>
+          <Text style={hs.historyTitle}>History Transaksi</Text>
+          <View style={hs.tabRow}>
+            <Pressable
+              onPress={() => setActiveTab('Pemasukan')}
+              style={[hs.tab, activeTab === 'Pemasukan' && hs.tabActive]}
+            >
+              <Text style={[hs.tabText, activeTab === 'Pemasukan' && hs.tabTextActive]}>Pemasukan ({incomeTransactions.length})</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setActiveTab('Pengeluaran')}
+              style={[hs.tab, activeTab === 'Pengeluaran' && hs.tabActive]}
+            >
+              <Text style={[hs.tabText, activeTab === 'Pengeluaran' && hs.tabTextActive]}>Pengeluaran ({expenseTransactions.length})</Text>
+            </Pressable>
+          </View>
+
+          {activeTransactions.length === 0 ? (
+            <View style={hs.emptyContainer}>
+              <Ionicons name="document-text-outline" size={32} color="#94A3B8" />
+              <Text style={hs.emptyText}>Belum ada {activeTab.toLowerCase()} pada bulan ini.</Text>
+            </View>
+          ) : (
+            <FlatList
+              data={activeTransactions}
+              keyExtractor={item => item.id}
+              renderItem={renderHistoryItem}
+              scrollEnabled={false}
+              ItemSeparatorComponent={() => <View style={hs.separator} />}
+            />
+          )}
+        </View>
       </>
     ) : [
       ['Total Pemasukan', income],
@@ -151,6 +224,31 @@ const styles = StyleSheet.create({
   adminExportButton: { height: 46, borderRadius: 12, backgroundColor: '#0B1B3F', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 },
   adminExportText: { color: '#fff', fontSize: 14, fontWeight: '700' },
   yearRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  finalSummary: {},
+  lightSummary: {},
+});
+
+/** History table styles */
+const hs = StyleSheet.create({
+  historySection: { marginTop: 20, marginBottom: 16 },
+  historyTitle: { color: '#0B1B3F', fontSize: 16, fontWeight: '800', marginBottom: 12 },
+  tabRow: { flexDirection: 'row', gap: 0, marginBottom: 14, borderRadius: 10, overflow: 'hidden', borderWidth: 1, borderColor: '#0B1B3F' },
+  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', backgroundColor: '#fff' },
+  tabActive: { backgroundColor: '#0B1B3F' },
+  tabText: { color: '#0B1B3F', fontSize: 12, fontWeight: '600' },
+  tabTextActive: { color: '#fff' },
+  historyRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 4, gap: 10 },
+  historyInfo: { flex: 1 },
+  historySource: { color: '#0B1B3F', fontSize: 13, fontWeight: '700' },
+  historyDate: { color: '#64748B', fontSize: 11, marginTop: 2 },
+  historyDesc: { color: '#94A3B8', fontSize: 11, marginTop: 2 },
+  historyAmount: { fontSize: 13, fontWeight: '700' },
+  historyAmountIncome: { color: '#369C82' },
+  historyAmountExpense: { color: '#D76E72' },
+  deleteButton: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#FEF2F2', alignItems: 'center', justifyContent: 'center' },
+  separator: { height: 1, backgroundColor: '#EAE8E2' },
+  emptyContainer: { alignItems: 'center', paddingVertical: 28, gap: 8 },
+  emptyText: { color: '#94A3B8', fontSize: 12 },
 });
 
 function escapeHtml(value: string) {
