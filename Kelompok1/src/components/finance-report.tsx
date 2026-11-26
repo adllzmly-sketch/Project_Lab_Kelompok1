@@ -185,15 +185,39 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
           )}
         </View>
       </>
-    ) : [
-      ['Total Pemasukan', income],
-      ['Total Pengeluaran', expense],
-      ['Saldo Awal (Bulan Sebelumnya)', openingBalance],
-      ['Saldo Akhir', net],
-    ].map(([label, value], index) => <View key={String(label)} style={[s.reportSummary, index === 2 ? styles.finalSummary : styles.lightSummary]}>
-      <View style={s.reportSummaryIcon} />
-      <View><Text style={[s.reportSummaryLabel, index !== 2 && styles.lightSummaryText]}>{label}</Text><Text style={[s.reportSummaryValue, index !== 2 && styles.lightSummaryText]}>{money(Number(value))}</Text></View>
-    </View>)}
+    ) : (
+      <View style={styles.userReportWrapper}>
+        <View style={styles.userReportCard}>
+          <View style={[styles.userReportIcon, { backgroundColor: '#E7F4EF' }]}>
+            <Ionicons name="trending-up" size={18} color="#369C82" />
+          </View>
+          <View style={styles.userReportInfo}>
+            <Text style={styles.userReportLabel}>Total Pemasukan</Text>
+            <Text style={styles.userReportValue}>{money(income)}</Text>
+          </View>
+        </View>
+
+        <View style={styles.userReportCard}>
+          <View style={[styles.userReportIcon, { backgroundColor: '#FCEBEC' }]}>
+            <Ionicons name="trending-down" size={18} color="#D76E72" />
+          </View>
+          <View style={styles.userReportInfo}>
+            <Text style={styles.userReportLabel}>Total Pengeluaran</Text>
+            <Text style={styles.userReportValue}>{money(expense)}</Text>
+          </View>
+        </View>
+
+        <View style={styles.userReportCard}>
+          <View style={[styles.userReportIcon, { backgroundColor: '#F1F5F9' }]}>
+            <Ionicons name="wallet-outline" size={18} color="#0B1B3F" />
+          </View>
+          <View style={styles.userReportInfo}>
+            <Text style={styles.userReportLabel}>Saldo Akhir</Text>
+            <Text style={styles.userReportValue}>{money(net)}</Text>
+          </View>
+        </View>
+      </View>
+    )}
   </FinancePage>;
 }
 
@@ -226,6 +250,37 @@ const styles = StyleSheet.create({
   yearRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   finalSummary: {},
   lightSummary: {},
+  userReportWrapper: { gap: 12, marginTop: 4 },
+  userReportCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#EAE8E2',
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  userReportIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  userReportInfo: {
+    flex: 1,
+  },
+  userReportLabel: {
+    color: '#64748B',
+    fontSize: 12,
+  },
+  userReportValue: {
+    color: '#0B1B3F',
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 3,
+  },
 });
 
 /** History table styles */

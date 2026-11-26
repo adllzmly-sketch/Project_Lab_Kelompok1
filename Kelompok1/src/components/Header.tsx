@@ -26,7 +26,7 @@ const adminMenuItems = [
 
 const userMenuItems = [
   { title: 'Dashboard', icon: 'grid-outline', key: 'dashboard', path: '/user/dashboard' },
-  { title: 'Kelola Transaksi', icon: 'receipt-outline', key: 'transaksi', path: '/user/daftar_transaksi' },
+  { title: 'Riwayat Transaksi', icon: 'receipt-outline', key: 'transaksi', path: '/user/daftar_transaksi' },
   { title: 'Laporan Keuangan', icon: 'document-text-outline', key: 'laporan', path: '/user/laporan_keuangan' },
   { title: 'Profil', icon: 'person-outline', key: 'profile', path: '/user/profil' },
 ] as const;
@@ -147,7 +147,7 @@ function getActiveMenu(pathname: string, role: HeaderRole) {
     if (
       pathname.startsWith('/user/daftar_transaksi') ||
       pathname.startsWith('/user/detail_transaksi')
-    ) return 'Kelola Transaksi';
+    ) return 'Riwayat Transaksi';
     if (pathname.startsWith('/user/laporan_keuangan')) return 'Laporan Keuangan';
     if (pathname.startsWith('/user/profil')) return 'Profil';
     return '';

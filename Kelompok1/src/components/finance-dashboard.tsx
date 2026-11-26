@@ -84,24 +84,26 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
         </View>
       </View>
 
-      <View style={[styles.chartCard, isDarkMode && styles.cardDark]}>
-        <Text style={[styles.cardTitle, isDarkMode && styles.textDark]}>Grafik Pemasukan & Pengeluaran</Text>
-        <View style={styles.legendRow}>
-          <View style={styles.legendItem}><View style={styles.incomeDot} /><Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pemasukan</Text></View>
-          <View style={styles.legendItem}><View style={styles.expenseDot} /><Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pengeluaran</Text></View>
-        </View>
-        <View style={styles.chartBars}>
-          {chartData.map((item) => (
-            <View key={item.label} style={styles.monthColumn}>
-              <View style={styles.barPair}>
-                <View style={[styles.bar, styles.incomeBar, { height: Math.max(8, (item.income / chartMax) * 86) }]} />
-                <View style={[styles.bar, styles.expenseBar, { height: Math.max(8, (item.expense / chartMax) * 86) }]} />
+      {role === 'admin' ? (
+        <View style={[styles.chartCard, isDarkMode && styles.cardDark]}>
+          <Text style={[styles.cardTitle, isDarkMode && styles.textDark]}>Grafik Pemasukan & Pengeluaran</Text>
+          <View style={styles.legendRow}>
+            <View style={styles.legendItem}><View style={styles.incomeDot} /><Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pemasukan</Text></View>
+            <View style={styles.legendItem}><View style={styles.expenseDot} /><Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pengeluaran</Text></View>
+          </View>
+          <View style={styles.chartBars}>
+            {chartData.map((item) => (
+              <View key={item.label} style={styles.monthColumn}>
+                <View style={styles.barPair}>
+                  <View style={[styles.bar, styles.incomeBar, { height: Math.max(8, (item.income / chartMax) * 86) }]} />
+                  <View style={[styles.bar, styles.expenseBar, { height: Math.max(8, (item.expense / chartMax) * 86) }]} />
+                </View>
+                <Text style={[styles.monthLabel, isDarkMode && styles.mutedDark]}>{item.label}</Text>
               </View>
-              <Text style={[styles.monthLabel, isDarkMode && styles.mutedDark]}>{item.label}</Text>
-            </View>
-          ))}
+            ))}
+          </View>
         </View>
-      </View>
+      ) : null}
 
       {role === 'admin' ? (
         <Pressable onPress={() => router.push('/admin/deteksi-anomali' as never)} style={({ pressed }) => [styles.anomalyCard, pressed && { opacity: 0.8 }]} accessibilityRole="button">
@@ -109,18 +111,6 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
           <View style={styles.anomalyCopy}><Text style={styles.anomalyTitle}>Anomali Terdeteksi</Text><Text style={styles.anomalyHint}>Ketuk untuk meninjau</Text></View>
           <Ionicons name="chevron-forward" size={18} color="#8290A6" />
         </Pressable>
-      ) : null}
-
-      {role !== 'admin' ? (
-      <>
-      <View style={styles.recentHeader}>
-        <Text style={[styles.recentTitle, isDarkMode && styles.textDark]}>Transaksi Terbaru</Text>
-        <Pressable onPress={() => router.push(`${target}/daftar_transaksi` as never)}><Text style={styles.recentLink}>Lihat semua ›</Text></Pressable>
-      </View>
-      {transactions.slice(0, 3).map((item) => (
-        <TransactionRow key={item.id} item={item} onPress={() => router.push({ pathname: `${target}/detail_transaksi` as never, params: { id: item.id } })} />
-      ))}
-      </>
       ) : null}
     </FinancePage>
   );

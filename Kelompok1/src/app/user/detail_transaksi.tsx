@@ -1,27 +1,23 @@
-import { Image, Text, View, Pressable } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { FinancePage, money } from '../../components/finance-ui';
 import { useFinance } from '../../context/finance-context';
-import { useAppTheme } from '../../context/theme-context';
-
-const cardColor = '#5c6d9b';
 
 export default function DetailTransaksi() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { transactions } = useFinance();
-  const { colorScheme } = useAppTheme();
-  const isDarkMode = colorScheme === 'dark';
   const item = transactions.find((row) => row.id === id);
 
   if (!item) {
     return (
-      <FinancePage title="Detail Transaksi">
+      <FinancePage title="Detail Transaksi" role="user">
         <Text style={{ color: '#7586ad' }}>Transaksi tidak ditemukan.</Text>
       </FinancePage>
     );
   }
 
+  const isIncome = item.type === 'Pemasukan';
   const proofs: string[] = Array.isArray(item.proof)
     ? item.proof
     : item.proof
@@ -32,51 +28,44 @@ export default function DetailTransaksi() {
       : [];
 
   return (
-    <FinancePage title="Detail Transaksi">
-      <View style={{ backgroundColor: cardColor, borderRadius: 22, padding: 21 }}>
-        <View
-          style={{
-            alignSelf: 'flex-start',
-            backgroundColor: '#fff',
-            borderRadius: 20,
-            paddingVertical: 8,
-            paddingHorizontal: 26,
-            marginBottom: 18,
-          }}
-        >
-          <Text style={{ color: '#000', fontSize: 14 }}>{item.type}</Text>
+    <FinancePage title="Detail Transaksi" role="user">
+      <View style={styles.card}>
+        <View style={[styles.badge, isIncome ? styles.badgeIncome : styles.badgeExpense]}>
+          <Text style={[styles.badgeText, isIncome ? styles.badgeTextIncome : styles.badgeTextExpense]}>
+            {item.type}
+          </Text>
         </View>
 
-        <Text style={{ color: '#fff', fontSize: 20, fontWeight: '700' }}>{item.source}</Text>
+        <Text style={styles.sourceText}>{item.source}</Text>
+        <Text style={styles.amountText}>{money(item.amount)}</Text>
+        <Text style={styles.dateText}>{item.date}</Text>
 
-        {item.type === 'Pengeluaran' && <Text style={{ color: '#fff', fontSize: 14, marginTop: 6 }}>Kategori: {item.category || '-'}</Text>}
+        {item.description ? (
+          <Text style={styles.descText}>{item.description}</Text>
+        ) : null}
 
-        <Text style={{ color: '#fff', fontSize: 17, marginTop: 6 }}>{money(item.amount)}</Text>
-        <Text style={{ color: '#fff', fontSize: 14, marginTop: 6 }}>{item.date}</Text>
-
-        {item.note ? <Text style={{ color: '#fff', fontSize: 14, marginTop: 6 }}>{item.note}</Text> : null}
-
-        <Text style={{ color: '#fff', fontSize: 20, fontWeight: '700', marginTop: 28 }}>Bukti Transaksi</Text>
+        <Text style={styles.proofTitle}>Bukti Transaksi</Text>
 
         {proofs.length > 0 ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 18 }}>
+          <View style={styles.proofsContainer}>
             {proofs.map((uri, index) => (
               <Image
                 key={index}
                 source={{ uri }}
                 resizeMode="cover"
-                style={{
-                  width: 73,
-                  height: 73,
-                  backgroundColor: '#fff',
-                  marginRight: 18,
-                  marginBottom: 12,
-                }}
+                style={styles.proofImage}
               />
             ))}
           </View>
         ) : (
-          <Text style={{ color: '#fff', fontSize: 14, marginTop: 14 }}>Tidak ada bukti terlampir</Text>
+          <View style={styles.proofsPlaceholderRow}>
+            <View style={styles.proofPlaceholder}>
+              <Ionicons name="image-outline" size={24} color="#A0AEC0" />
+            </View>
+            <View style={styles.proofPlaceholder}>
+              <Ionicons name="image-outline" size={24} color="#A0AEC0" />
+            </View>
+          </View>
         )}
       </View>
 
@@ -84,37 +73,111 @@ export default function DetailTransaksi() {
         onPress={() => router.back()}
         accessibilityRole="button"
         accessibilityLabel="Kembali ke halaman sebelumnya"
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          alignSelf: 'flex-start',
-          gap: 7,
-          marginTop: 18,
-        }}
+        style={styles.backButton}
       >
-        <View
-          style={{
-            width: 22,
-            height: 22,
-            borderRadius: 11,
-            backgroundColor: isDarkMode ? '#FFFFFF' : '#173575',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Ionicons name="arrow-back" size={15} color={isDarkMode ? '#173575' : '#FFFFFF'} />
-        </View>
-
-        <Text
-          style={{
-            color: isDarkMode ? '#FFFFFF' : '#173575',
-            fontSize: 14,
-            fontWeight: '700',
-          }}
-        >
-          Kembali
-        </Text>
+        <Ionicons name="arrow-back" size={16} color="#0B1B3F" />
+        <Text style={styles.backButtonText}>Kembali</Text>
       </Pressable>
     </FinancePage>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#EAE8E2',
+    padding: 20,
+    marginBottom: 16,
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    marginBottom: 14,
+  },
+  badgeIncome: {
+    backgroundColor: '#E7F4EF',
+  },
+  badgeExpense: {
+    backgroundColor: '#FCEBEC',
+  },
+  badgeText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  badgeTextIncome: {
+    color: '#369C82',
+  },
+  badgeTextExpense: {
+    color: '#D76E72',
+  },
+  sourceText: {
+    color: '#64748B',
+    fontSize: 12,
+  },
+  amountText: {
+    color: '#0B1B3F',
+    fontSize: 20,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  dateText: {
+    color: '#94A3B8',
+    fontSize: 12,
+    marginTop: 6,
+  },
+  descText: {
+    color: '#64748B',
+    fontSize: 12,
+    marginTop: 6,
+  },
+  proofTitle: {
+    color: '#0B1B3F',
+    fontSize: 13,
+    fontWeight: '700',
+    marginTop: 20,
+    marginBottom: 12,
+  },
+  proofsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  proofImage: {
+    width: 68,
+    height: 68,
+    borderRadius: 12,
+    backgroundColor: '#F1F5F9',
+  },
+  proofsPlaceholderRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  proofPlaceholder: {
+    width: 68,
+    height: 68,
+    borderRadius: 12,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backButton: {
+    height: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#0B1B3F',
+    backgroundColor: '#FFFFFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  backButtonText: {
+    color: '#0B1B3F',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+});
