@@ -37,6 +37,12 @@ export async function initializeFinanceDatabase(db: SQLiteDatabase) {
       transaction_id TEXT PRIMARY KEY NOT NULL,
       status TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS transaction_analyses (
+      transaction_id TEXT PRIMARY KEY NOT NULL,
+      status TEXT NOT NULL,
+      result_json TEXT NOT NULL,
+      analyzed_at TEXT NOT NULL
+    );
   `);
 
   // Migrasi untuk database lama (dari versi sebelum kolom kategori ada).

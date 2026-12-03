@@ -1,0 +1,273 @@
+﻿transaction_id,transaction_date,transaction_type,category,amount,source
+SYN-00002,2026-10-08,expense,stationery,35000,Toko ATK Simulasi A
+SYN-00003,2026-10-02,expense,consumption,300000,Katering Simulasi B
+SYN-00004,2026-04-03,expense,transport,20000,Transport Simulasi A
+SYN-00005,2026-06-22,expense,equipment,300000,Toko Perlengkapan B
+SYN-00006,2026-05-15,expense,stationery,75000,Toko ATK Simulasi B
+SYN-00007,2026-08-18,expense,stationery,20000,Toko ATK Simulasi A
+SYN-00008,2026-04-12,expense,consumption,300000,Vendor Konsumsi A
+SYN-00010,2026-03-04,expense,consumption,150000,Toko Makan C
+SYN-00012,2026-06-25,expense,transport,150000,Transport Simulasi B
+SYN-00013,2026-06-15,expense,stationery,25000,Toko ATK Simulasi A
+SYN-00014,2026-09-10,expense,consumption,150000,Vendor Konsumsi A
+SYN-00015,2026-10-23,expense,equipment,450000,Toko Perlengkapan A
+SYN-00017,2026-03-24,expense,printing,125000,Percetakan Simulasi B
+SYN-00018,2026-05-22,expense,printing,25000,Percetakan Simulasi B
+SYN-00019,2026-04-14,expense,consumption,95000,Toko Makan C
+SYN-00020,2026-10-07,expense,stationery,25000,Toko ATK Simulasi B
+SYN-00021,2026-08-20,expense,consumption,95000,Katering Simulasi B
+SYN-00022,2026-10-03,expense,transport,100000,Transport Simulasi A
+SYN-00023,2026-06-05,expense,printing,30000,Percetakan Simulasi A
+SYN-00024,2026-08-02,expense,event_supplies,75000,Vendor Kegiatan B
+SYN-00025,2026-02-04,expense,stationery,25000,Toko ATK Simulasi A
+SYN-00026,2026-08-06,expense,stationery,65000,Toko ATK Simulasi B
+SYN-00030,2026-08-03,expense,consumption,500000,Toko Makan C
+SYN-00031,2026-07-20,expense,consumption,200000,Toko Makan C
+SYN-00032,2026-12-15,expense,stationery,35000,Toko ATK Simulasi A
+SYN-00033,2026-02-22,expense,event_supplies,100000,Vendor Kegiatan B
+SYN-00035,2026-03-18,expense,printing,10000,Percetakan Simulasi A
+SYN-00036,2026-05-10,expense,stationery,75000,Toko ATK Simulasi B
+SYN-00038,2026-07-16,expense,transport,15000,Transport Simulasi B
+SYN-00039,2026-03-12,expense,event_supplies,500000,Vendor Kegiatan A
+SYN-00040,2026-09-11,expense,equipment,900000,Toko Perlengkapan A
+SYN-00041,2026-08-21,expense,stationery,15000,Toko ATK Simulasi B
+SYN-00042,2026-06-26,expense,stationery,75000,Toko ATK Simulasi B
+SYN-00043,2026-10-23,expense,stationery,125000,Toko ATK Simulasi A
+SYN-00044,2026-05-08,expense,event_supplies,250000,Vendor Kegiatan A
+SYN-00045,2026-06-06,expense,equipment,900000,Toko Perlengkapan A
+SYN-00046,2026-05-11,expense,equipment,250000,Toko Perlengkapan B
+SYN-00047,2026-11-08,expense,stationery,20000,Toko ATK Simulasi A
+SYN-00049,2026-07-01,expense,equipment,75000,Toko Perlengkapan B
+SYN-00050,2026-07-21,expense,consumption,95000,Toko Makan C
+SYN-00051,2026-02-16,expense,stationery,35000,Toko ATK Simulasi B
+SYN-00052,2026-03-17,expense,equipment,450000,Toko Perlengkapan A
+SYN-00056,2026-03-24,expense,stationery,125000,Toko ATK Simulasi A
+SYN-00057,2026-02-13,expense,consumption,95000,Katering Simulasi B
+SYN-00063,2026-10-01,expense,event_supplies,75000,Vendor Kegiatan B
+SYN-00064,2026-02-21,expense,event_supplies,500000,Vendor Kegiatan B
+SYN-00065,2026-04-22,expense,event_supplies,75000,Vendor Kegiatan A
+SYN-00066,2026-09-02,expense,transport,200000,Transport Simulasi B
+SYN-00068,2026-09-25,expense,transport,10000,Transport Simulasi B
+SYN-00069,2026-05-23,expense,event_supplies,200000,Vendor Kegiatan A
+SYN-00070,2026-02-12,expense,stationery,15000,Toko ATK Simulasi B
+SYN-00071,2026-08-09,expense,equipment,75000,Toko Perlengkapan B
+SYN-00072,2026-10-20,expense,consumption,500000,Vendor Konsumsi A
+SYN-00074,2026-06-13,expense,stationery,100000,Toko ATK Simulasi A
+SYN-00075,2026-10-07,expense,stationery,35000,Toko ATK Simulasi B
+SYN-00076,2026-03-23,expense,printing,20000,Percetakan Simulasi A
+SYN-00078,2026-07-23,expense,consumption,175000,Katering Simulasi B
+SYN-00081,2026-02-19,expense,printing,20000,Percetakan Simulasi B
+SYN-00082,2026-11-19,expense,transport,75000,Transport Simulasi A
+SYN-00083,2026-03-25,expense,stationery,15000,Toko ATK Simulasi B
+SYN-00086,2026-09-17,expense,transport,30000,Transport Simulasi B
+SYN-00089,2026-06-24,expense,consumption,500000,Toko Makan C
+SYN-00090,2026-10-14,expense,event_supplies,75000,Vendor Kegiatan B
+SYN-00091,2026-10-13,expense,stationery,35000,Toko ATK Simulasi B
+SYN-00093,2026-02-22,expense,transport,100000,Transport Simulasi B
+SYN-00094,2026-05-25,expense,stationery,50000,Toko ATK Simulasi B
+SYN-00095,2026-05-23,expense,event_supplies,150000,Vendor Kegiatan B
+SYN-00096,2026-11-15,expense,event_supplies,750000,Vendor Kegiatan A
+SYN-00097,2026-08-12,expense,equipment,900000,Toko Perlengkapan B
+SYN-00099,2026-09-01,expense,stationery,75000,Toko ATK Simulasi A
+SYN-00100,2026-05-01,expense,consumption,250000,Katering Simulasi B
+SYN-00101,2026-05-08,expense,consumption,500000,Katering Simulasi B
+SYN-00105,2026-05-15,expense,stationery,15000,Toko ATK Simulasi A
+SYN-00106,2026-04-05,expense,transport,100000,Transport Simulasi A
+SYN-00107,2026-06-18,expense,transport,150000,Transport Simulasi B
+SYN-00109,2026-05-24,expense,consumption,350000,Toko Makan C
+SYN-00112,2026-05-20,expense,transport,50000,Transport Simulasi B
+SYN-00113,2026-10-10,expense,event_supplies,150000,Vendor Kegiatan A
+SYN-00114,2026-03-01,expense,stationery,150000,Toko ATK Simulasi B
+SYN-00116,2026-07-03,expense,consumption,150000,Katering Simulasi B
+SYN-00119,2026-12-18,expense,stationery,25000,Toko ATK Simulasi B
+SYN-00122,2026-06-18,expense,printing,25000,Percetakan Simulasi A
+SYN-00125,2026-06-11,expense,stationery,35000,Toko ATK Simulasi B
+SYN-00126,2026-06-15,expense,consumption,150000,Vendor Konsumsi A
+SYN-00128,2026-04-12,expense,transport,50000,Transport Simulasi B
+SYN-00129,2026-06-05,expense,printing,100000,Percetakan Simulasi A
+SYN-00130,2026-06-19,expense,event_supplies,500000,Vendor Kegiatan A
+SYN-00131,2026-08-11,expense,printing,150000,Percetakan Simulasi A
+SYN-00132,2026-09-08,expense,consumption,95000,Katering Simulasi B
+SYN-00134,2026-04-15,expense,consumption,300000,Toko Makan C
+SYN-00135,2026-04-09,expense,transport,50000,Transport Simulasi A
+SYN-00136,2026-12-04,expense,transport,75000,Transport Simulasi B
+SYN-00137,2026-02-06,expense,event_supplies,400000,Vendor Kegiatan A
+SYN-00138,2026-05-20,expense,transport,10000,Transport Simulasi B
+SYN-00139,2026-07-22,expense,printing,150000,Percetakan Simulasi A
+SYN-00141,2026-10-10,expense,consumption,300000,Katering Simulasi B
+SYN-00143,2026-04-19,expense,consumption,95000,Vendor Konsumsi A
+SYN-00144,2026-08-12,expense,stationery,125000,Toko ATK Simulasi B
+SYN-00146,2026-05-23,expense,consumption,500000,Vendor Konsumsi A
+SYN-00148,2026-12-14,expense,stationery,20000,Toko ATK Simulasi A
+SYN-00149,2026-03-04,expense,consumption,500000,Vendor Konsumsi A
+SYN-00150,2026-11-08,expense,equipment,300000,Toko Perlengkapan A
+SYN-00151,2026-02-12,expense,printing,100000,Percetakan Simulasi B
+SYN-00152,2026-04-24,expense,consumption,150000,Katering Simulasi B
+SYN-00153,2026-05-15,expense,consumption,75000,Katering Simulasi B
+SYN-00154,2026-06-06,expense,printing,75000,Percetakan Simulasi A
+SYN-00155,2026-11-10,expense,printing,25000,Percetakan Simulasi B
+SYN-00159,2026-07-25,expense,event_supplies,750000,Vendor Kegiatan A
+SYN-00160,2026-07-08,expense,consumption,500000,Katering Simulasi B
+SYN-00163,2026-08-20,expense,equipment,450000,Toko Perlengkapan B
+SYN-00164,2026-02-06,expense,printing,10000,Percetakan Simulasi A
+SYN-00165,2026-04-04,expense,stationery,150000,Toko ATK Simulasi A
+SYN-00166,2026-06-18,expense,printing,10000,Percetakan Simulasi A
+SYN-00167,2026-07-16,expense,stationery,50000,Toko ATK Simulasi A
+SYN-00169,2026-03-06,expense,printing,20000,Percetakan Simulasi A
+SYN-00170,2026-06-26,expense,event_supplies,1200000,Vendor Kegiatan B
+SYN-00171,2026-07-12,expense,consumption,200000,Vendor Konsumsi A
+SYN-00175,2026-04-11,expense,stationery,175000,Toko ATK Simulasi A
+SYN-00176,2026-04-12,expense,stationery,125000,Toko ATK Simulasi A
+SYN-00177,2026-02-26,expense,printing,50000,Percetakan Simulasi A
+SYN-00179,2026-12-09,expense,event_supplies,75000,Vendor Kegiatan B
+SYN-00180,2026-05-24,expense,transport,150000,Transport Simulasi A
+SYN-00183,2026-07-19,expense,transport,200000,Transport Simulasi B
+SYN-00186,2026-08-06,expense,transport,20000,Transport Simulasi A
+SYN-00187,2026-11-18,expense,event_supplies,50000,Vendor Kegiatan A
+SYN-00188,2026-04-11,expense,event_supplies,300000,Vendor Kegiatan B
+SYN-00189,2026-02-05,expense,printing,150000,Percetakan Simulasi A
+SYN-00190,2026-04-10,expense,event_supplies,1200000,Vendor Kegiatan A
+SYN-00191,2026-10-10,expense,printing,30000,Percetakan Simulasi B
+SYN-00192,2026-07-12,expense,consumption,200000,Katering Simulasi B
+SYN-00193,2026-05-07,expense,printing,10000,Percetakan Simulasi B
+SYN-00194,2026-02-10,expense,printing,125000,Percetakan Simulasi B
+SYN-00199,2026-12-21,expense,stationery,100000,Toko ATK Simulasi A
+SYN-00200,2026-08-06,expense,event_supplies,500000,Vendor Kegiatan B
+SYN-00202,2026-02-04,expense,consumption,450000,Katering Simulasi B
+SYN-00204,2026-05-10,expense,consumption,175000,Toko Makan C
+SYN-00205,2026-03-15,expense,transport,20000,Transport Simulasi A
+SYN-00209,2026-03-18,expense,consumption,300000,Toko Makan C
+SYN-00211,2026-11-19,expense,consumption,350000,Vendor Konsumsi A
+SYN-00213,2026-09-01,expense,printing,25000,Percetakan Simulasi B
+SYN-00214,2026-03-01,expense,event_supplies,75000,Vendor Kegiatan B
+SYN-00216,2026-10-04,expense,consumption,250000,Toko Makan C
+SYN-00217,2026-09-21,expense,stationery,100000,Toko ATK Simulasi B
+SYN-00222,2026-11-08,expense,printing,100000,Percetakan Simulasi A
+SYN-00223,2026-07-09,expense,transport,250000,Transport Simulasi B
+SYN-00224,2026-07-25,expense,transport,75000,Transport Simulasi B
+SYN-00225,2026-06-21,expense,printing,75000,Percetakan Simulasi B
+SYN-00229,2026-04-24,expense,stationery,125000,Toko ATK Simulasi A
+SYN-00230,2026-09-26,expense,event_supplies,400000,Vendor Kegiatan A
+SYN-00234,2026-08-19,expense,printing,20000,Percetakan Simulasi A
+SYN-00235,2026-09-02,expense,consumption,175000,Toko Makan C
+SYN-00236,2026-09-17,expense,stationery,150000,Toko ATK Simulasi B
+SYN-00239,2026-05-04,expense,transport,20000,Transport Simulasi B
+SYN-00240,2026-11-25,expense,stationery,50000,Toko ATK Simulasi B
+SYN-00242,2026-09-07,expense,printing,25000,Percetakan Simulasi A
+SYN-00243,2026-04-24,expense,consumption,300000,Toko Makan C
+SYN-00244,2026-02-25,expense,printing,100000,Percetakan Simulasi B
+SYN-00245,2026-09-11,expense,equipment,100000,Toko Perlengkapan B
+SYN-00247,2026-05-22,expense,event_supplies,1000000,Vendor Kegiatan A
+SYN-00248,2026-07-22,expense,event_supplies,250000,Vendor Kegiatan B
+SYN-00249,2026-09-02,expense,transport,150000,Transport Simulasi A
+SYN-00251,2026-07-13,expense,transport,30000,Transport Simulasi B
+SYN-00253,2026-07-09,expense,printing,15000,Percetakan Simulasi B
+SYN-00254,2026-03-24,expense,equipment,100000,Toko Perlengkapan A
+SYN-00256,2026-05-13,expense,equipment,150000,Toko Perlengkapan B
+SYN-00258,2026-11-06,expense,printing,75000,Percetakan Simulasi A
+SYN-00261,2026-11-15,expense,stationery,75000,Toko ATK Simulasi B
+SYN-00262,2026-11-05,expense,event_supplies,500000,Vendor Kegiatan B
+SYN-00263,2026-05-01,expense,stationery,75000,Toko ATK Simulasi A
+SYN-00264,2026-02-25,expense,consumption,95000,Toko Makan C
+SYN-00266,2026-08-12,expense,consumption,120000,Vendor Konsumsi A
+SYN-00267,2026-02-03,expense,stationery,65000,Toko ATK Simulasi A
+SYN-00268,2026-05-01,expense,consumption,120000,Katering Simulasi B
+SYN-00269,2026-12-25,expense,equipment,900000,Toko Perlengkapan B
+SYN-00270,2026-03-05,expense,printing,75000,Percetakan Simulasi B
+SYN-00272,2026-12-07,expense,equipment,150000,Toko Perlengkapan A
+SYN-00273,2026-06-07,expense,transport,10000,Transport Simulasi A
+SYN-00274,2026-06-17,expense,consumption,175000,Toko Makan C
+SYN-00275,2026-07-24,expense,stationery,75000,Toko ATK Simulasi A
+SYN-00278,2026-10-02,expense,transport,250000,Transport Simulasi A
+SYN-00280,2026-06-25,expense,consumption,75000,Toko Makan C
+SYN-00281,2026-02-11,expense,transport,150000,Transport Simulasi B
+SYN-00284,2026-12-10,expense,printing,30000,Percetakan Simulasi A
+SYN-00285,2026-06-23,expense,consumption,450000,Toko Makan C
+SYN-00287,2026-10-01,expense,transport,100000,Transport Simulasi B
+SYN-00288,2026-08-10,expense,stationery,50000,Toko ATK Simulasi B
+SYN-00289,2026-04-02,expense,consumption,75000,Vendor Konsumsi A
+SYN-00292,2026-06-20,expense,event_supplies,1200000,Vendor Kegiatan B
+SYN-00293,2026-10-13,expense,transport,200000,Transport Simulasi A
+SYN-00294,2026-02-22,expense,stationery,100000,Toko ATK Simulasi B
+SYN-00295,2026-06-26,expense,stationery,35000,Toko ATK Simulasi B
+SYN-00296,2026-07-01,expense,transport,15000,Transport Simulasi A
+SYN-00297,2026-05-10,expense,transport,100000,Transport Simulasi A
+SYN-00299,2026-05-20,expense,event_supplies,250000,Vendor Kegiatan B
+SYN-00300,2026-07-04,expense,equipment,450000,Toko Perlengkapan A
+SYN-00303,2026-07-06,expense,stationery,150000,Toko ATK Simulasi A
+SYN-00305,2026-12-20,expense,transport,75000,Transport Simulasi A
+SYN-00306,2026-07-11,expense,stationery,50000,Toko ATK Simulasi A
+SYN-00307,2026-03-20,expense,transport,50000,Transport Simulasi B
+SYN-00308,2026-07-21,expense,equipment,250000,Toko Perlengkapan A
+SYN-00310,2026-07-10,expense,event_supplies,400000,Vendor Kegiatan A
+SYN-00311,2026-11-18,expense,event_supplies,150000,Vendor Kegiatan B
+SYN-00313,2026-10-08,expense,consumption,300000,Katering Simulasi B
+SYN-00316,2026-08-20,expense,transport,10000,Transport Simulasi A
+SYN-00318,2026-07-07,expense,stationery,100000,Toko ATK Simulasi B
+SYN-00320,2026-09-08,expense,event_supplies,750000,Vendor Kegiatan A
+SYN-00321,2026-08-16,expense,stationery,75000,Toko ATK Simulasi B
+SYN-00323,2026-09-03,expense,transport,10000,Transport Simulasi B
+SYN-00325,2026-07-17,expense,stationery,100000,Toko ATK Simulasi B
+SYN-00326,2026-02-15,expense,stationery,20000,Toko ATK Simulasi A
+SYN-00328,2026-07-24,expense,stationery,150000,Toko ATK Simulasi B
+SYN-00330,2026-10-07,expense,printing,20000,Percetakan Simulasi A
+SYN-00331,2026-02-19,expense,transport,10000,Transport Simulasi B
+SYN-00332,2026-05-08,expense,consumption,250000,Katering Simulasi B
+SYN-00333,2026-08-11,expense,event_supplies,250000,Vendor Kegiatan B
+SYN-00334,2026-09-03,expense,stationery,20000,Toko ATK Simulasi B
+SYN-00335,2026-10-21,expense,printing,100000,Percetakan Simulasi B
+SYN-00336,2026-09-03,expense,consumption,300000,Katering Simulasi B
+SYN-00338,2026-09-13,expense,printing,75000,Percetakan Simulasi A
+SYN-00339,2026-05-07,expense,consumption,450000,Katering Simulasi B
+SYN-00340,2026-08-11,expense,event_supplies,750000,Vendor Kegiatan B
+SYN-00341,2026-05-17,expense,consumption,200000,Toko Makan C
+SYN-00342,2026-04-07,expense,equipment,200000,Toko Perlengkapan A
+SYN-00343,2026-02-17,expense,consumption,200000,Katering Simulasi B
+SYN-00344,2026-05-18,expense,consumption,500000,Katering Simulasi B
+SYN-00345,2026-04-06,expense,consumption,200000,Toko Makan C
+SYN-00346,2026-03-04,expense,consumption,500000,Katering Simulasi B
+SYN-00348,2026-08-01,expense,printing,10000,Percetakan Simulasi A
+SYN-00349,2026-06-10,expense,stationery,100000,Toko ATK Simulasi A
+SYN-00350,2026-03-26,expense,event_supplies,250000,Vendor Kegiatan B
+SYN-00351,2026-11-01,expense,equipment,100000,Toko Perlengkapan B
+SYN-00352,2026-12-24,expense,stationery,35000,Toko ATK Simulasi A
+SYN-00356,2026-12-22,expense,consumption,350000,Toko Makan C
+SYN-00357,2026-09-06,expense,stationery,75000,Toko ATK Simulasi A
+SYN-00358,2026-05-04,expense,consumption,250000,Vendor Konsumsi A
+SYN-00360,2026-02-04,expense,equipment,100000,Toko Perlengkapan B
+SYN-00362,2026-12-14,expense,transport,20000,Transport Simulasi B
+SYN-00370,2026-07-14,expense,event_supplies,1200000,Vendor Kegiatan B
+SYN-00371,2026-07-22,expense,consumption,175000,Vendor Konsumsi A
+SYN-00372,2026-04-05,expense,transport,150000,Transport Simulasi A
+SYN-00373,2026-10-13,expense,consumption,200000,Toko Makan C
+SYN-00374,2026-06-17,expense,printing,125000,Percetakan Simulasi A
+SYN-00376,2026-03-17,expense,equipment,250000,Toko Perlengkapan A
+SYN-00379,2026-12-14,expense,transport,250000,Transport Simulasi A
+SYN-00380,2026-09-01,expense,consumption,450000,Vendor Konsumsi A
+SYN-00381,2026-07-01,expense,stationery,65000,Toko ATK Simulasi B
+SYN-00384,2026-04-05,expense,stationery,50000,Toko ATK Simulasi A
+SYN-00385,2026-05-13,expense,transport,75000,Transport Simulasi B
+SYN-00386,2026-11-06,expense,transport,30000,Transport Simulasi A
+SYN-00387,2026-08-05,expense,consumption,250000,Vendor Konsumsi A
+SYN-00388,2026-05-11,expense,transport,200000,Transport Simulasi B
+SYN-00389,2026-10-22,expense,event_supplies,200000,Vendor Kegiatan B
+SYN-00391,2026-07-06,expense,equipment,250000,Toko Perlengkapan A
+SYN-00392,2026-04-10,expense,transport,15000,Transport Simulasi B
+SYN-00393,2026-12-26,expense,stationery,50000,Toko ATK Simulasi B
+SYN-00395,2026-02-21,expense,consumption,500000,Katering Simulasi B
+SYN-00397,2026-09-19,expense,stationery,125000,Toko ATK Simulasi A
+SYN-00399,2026-05-16,expense,stationery,25000,Toko ATK Simulasi B
+SYN-00401,2026-08-22,expense,transport,200000,Transport Simulasi A
+SYN-00403,2026-03-21,expense,stationery,20000,Toko ATK Simulasi B
+SYN-00404,2026-09-01,expense,event_supplies,400000,Vendor Kegiatan A
+SYN-00407,2026-09-14,expense,equipment,450000,Toko Perlengkapan A
+SYN-00408,2026-10-19,expense,consumption,250000,Katering Simulasi B
+SYN-00409,2026-04-21,expense,consumption,450000,Vendor Konsumsi A
+SYN-00410,2026-08-25,expense,printing,150000,Percetakan Simulasi B
+SYN-00411,2026-07-18,expense,equipment,100000,Toko Perlengkapan B
+SYN-00412,2026-08-21,expense,stationery,100000,Toko ATK Simulasi A
+SYN-00413,2026-08-26,expense,event_supplies,750000,Vendor Kegiatan B
+SYN-00415,2026-06-12,expense,event_supplies,1200000,Vendor Kegiatan A
+SYN-00416,2026-05-05,expense,consumption,500000,Toko Makan C
+SYN-00417,2026-02-22,expense,stationery,150000,Toko ATK Simulasi B
+SYN-00419,2026-05-05,expense,transport,200000,Transport Simulasi B

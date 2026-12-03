@@ -1,0 +1,71 @@
+﻿transaction_id,transaction_date,transaction_type,category,amount,source,expected_label,anomaly_scenario,predicted_label,decision_score
+SYN-01002,2026-05-18,expense,event_supplies,150000,Vendor Kegiatan A,normal,,normal,0.18024216265545312
+SYN-01003,2026-03-22,expense,consumption,500000,Katering Simulasi B,normal,,normal,0.12553561058039397
+SYN-01004,2026-04-03,expense,transport,10000,Transport Simulasi B,normal,,normal,0.0
+SYN-01006,2026-07-05,expense,event_supplies,50000,Vendor Kegiatan A,normal,,normal,0.10186652933061835
+SYN-01008,2026-06-13,expense,equipment,600000,Toko Perlengkapan B,normal,,normal,0.0751076391996871
+SYN-01010,2026-02-25,expense,consumption,450000,Katering Simulasi B,normal,,normal,0.11444920411251058
+SYN-01012,2026-04-10,expense,printing,10000,Percetakan Simulasi A,normal,,normal,0.0
+SYN-01013,2026-12-10,expense,equipment,200000,Toko Perlengkapan A,normal,,normal,0.1489134483766686
+SYN-01016,2026-09-02,expense,event_supplies,1200000,Vendor Kegiatan B,normal,,anomaly,-0.049284679644877816
+SYN-01018,2026-07-06,expense,equipment,450000,Toko Perlengkapan B,normal,,normal,0.11444920411251058
+SYN-01019,2026-09-06,expense,consumption,150000,Vendor Konsumsi A,normal,,normal,0.18024216265545312
+SYN-01022,2026-03-08,expense,event_supplies,250000,Vendor Kegiatan B,normal,,normal,0.14691263125331194
+SYN-01023,2026-06-14,expense,printing,100000,Percetakan Simulasi B,normal,,normal,0.1835790143620103
+SYN-01024,2026-08-08,expense,stationery,125000,Toko ATK Simulasi B,normal,,normal,0.13357192724402595
+SYN-01025,2026-11-17,expense,equipment,75000,Toko Perlengkapan B,normal,,normal,0.1764066946722287
+SYN-01026,2026-10-13,expense,stationery,125000,Toko ATK Simulasi B,normal,,normal,0.13357192724402595
+SYN-01028,2026-10-26,expense,stationery,150000,Toko ATK Simulasi A,normal,,normal,0.18024216265545312
+SYN-01029,2026-11-01,expense,transport,50000,Transport Simulasi B,normal,,normal,0.10186652933061835
+SYN-01030,2026-06-20,expense,printing,15000,Percetakan Simulasi B,normal,,normal,0.019621202233535917
+SYN-01031,2026-02-19,expense,stationery,175000,Toko ATK Simulasi B,normal,,normal,0.09830684320439187
+SYN-01032,2026-08-04,expense,transport,100000,Transport Simulasi B,normal,,normal,0.1835790143620103
+SYN-01033,2026-07-20,expense,consumption,250000,Toko Makan C,normal,,normal,0.14691263125331194
+SYN-01034,2026-12-22,expense,consumption,350000,Vendor Konsumsi A,normal,,normal,0.036639261261261824
+SYN-01037,2026-09-15,expense,transport,10000,Transport Simulasi A,normal,,normal,0.0
+SYN-01038,2026-04-14,expense,event_supplies,200000,Vendor Kegiatan A,normal,,normal,0.1489134483766686
+SYN-01039,2026-07-23,expense,equipment,250000,Toko Perlengkapan B,normal,,normal,0.14691263125331194
+SYN-01040,2026-03-02,expense,transport,250000,Transport Simulasi B,normal,,normal,0.14691263125331194
+SYN-01041,2026-08-10,expense,transport,15000,Transport Simulasi B,normal,,normal,0.019621202233535917
+SYN-01043,2026-07-14,expense,consumption,300000,Toko Makan C,normal,,normal,0.12304925033950653
+SYN-01046,2026-04-16,expense,event_supplies,500000,Vendor Kegiatan B,normal,,normal,0.12553561058039397
+SYN-01048,2026-04-25,expense,equipment,450000,Toko Perlengkapan A,normal,,normal,0.11444920411251058
+SYN-01050,2026-06-21,expense,stationery,125000,Toko ATK Simulasi B,normal,,normal,0.13357192724402595
+SYN-01051,2026-05-08,expense,stationery,125000,Toko ATK Simulasi A,normal,,normal,0.13357192724402595
+SYN-01052,2026-05-05,expense,event_supplies,100000,Vendor Kegiatan A,normal,,normal,0.1835790143620103
+SYN-01053,2026-03-11,expense,transport,75000,Transport Simulasi A,normal,,normal,0.1764066946722287
+SYN-01054,2026-04-14,expense,transport,200000,Transport Simulasi B,normal,,normal,0.1489134483766686
+SYN-01055,2026-10-22,expense,consumption,175000,Vendor Konsumsi A,normal,,normal,0.09830684320439187
+SYN-01056,2026-03-20,expense,consumption,175000,Toko Makan C,normal,,normal,0.09830684320439187
+SYN-01057,2026-11-11,expense,consumption,175000,Toko Makan C,normal,,normal,0.09830684320439187
+SYN-01058,2026-07-09,expense,printing,150000,Percetakan Simulasi A,normal,,normal,0.18024216265545312
+SYN-01059,2026-03-19,expense,transport,200000,Transport Simulasi B,normal,,normal,0.1489134483766686
+SYN-01060,2026-04-21,expense,event_supplies,400000,Vendor Kegiatan A,normal,,normal,0.05202802092638581
+SYN-01061,2026-02-15,expense,consumption,500000,Toko Makan C,normal,,normal,0.12553561058039397
+SYN-01063,2026-08-06,expense,event_supplies,500000,Vendor Kegiatan A,normal,,normal,0.12553561058039397
+SYN-01065,2026-05-16,expense,printing,100000,Percetakan Simulasi B,normal,,normal,0.1835790143620103
+SYN-01066,2026-10-24,expense,consumption,120000,Vendor Konsumsi A,normal,,normal,0.06436002372859662
+SYN-01067,2026-07-10,expense,equipment,150000,Toko Perlengkapan A,normal,,normal,0.18024216265545312
+SYN-01069,2026-09-26,expense,equipment,900000,Toko Perlengkapan A,normal,,anomaly,-0.0066305116844137535
+SYN-01071,2026-05-24,expense,printing,25000,Percetakan Simulasi A,normal,,normal,0.08477589043104938
+SYN-01072,2026-08-04,expense,consumption,500000,Katering Simulasi B,normal,,normal,0.12553561058039397
+SYN-01073,2026-05-21,expense,equipment,150000,Toko Perlengkapan B,normal,,normal,0.18024216265545312
+SYN-01075,2026-10-24,expense,printing,30000,Percetakan Simulasi B,normal,,normal,0.05647950615052322
+SYN-01077,2026-11-15,expense,event_supplies,1200000,Vendor Kegiatan A,normal,,anomaly,-0.049284679644877816
+SYN-01078,2026-04-13,expense,printing,75000,Percetakan Simulasi B,normal,,normal,0.1764066946722287
+SYN-01079,2026-10-08,expense,consumption,120000,Toko Makan C,normal,,normal,0.06436002372859662
+SYN-02001,2026-11-16,expense,consumption,4500000,Toko Makan C,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02002,2026-09-26,expense,consumption,6000000,Toko Makan C,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02003,2026-09-20,expense,consumption,8500000,Toko Makan C,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02004,2026-10-17,expense,stationery,1800000,Toko ATK Simulasi A,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02005,2026-10-18,expense,stationery,2500000,Toko ATK Simulasi B,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02006,2026-06-05,expense,stationery,4000000,Toko ATK Simulasi B,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02007,2026-07-23,expense,printing,1500000,Percetakan Simulasi B,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02008,2026-03-12,expense,printing,2500000,Percetakan Simulasi A,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02009,2026-11-15,expense,transport,2000000,Transport Simulasi A,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02010,2026-02-10,expense,transport,3500000,Transport Simulasi B,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,anomaly,-0.049284679644877816
+SYN-02011,2026-06-24,expense,equipment,500,Toko Perlengkapan B,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,normal,0.0
+SYN-02012,2026-09-02,expense,equipment,1000,Toko Perlengkapan A,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,normal,0.0
+SYN-02013,2026-06-08,expense,equipment,1500,Toko Perlengkapan B,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,normal,0.0
+SYN-02017,2026-08-13,expense,membership_dues,5000,Iuran Anggota Simulasi,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,normal,0.0
+SYN-02018,2026-12-02,expense,membership_dues,5000,Iuran Anggota Simulasi,anomaly,Nilai atau kombinasi jenis-kategori sengaja dibuat tidak lazim untuk pengujian,normal,0.0

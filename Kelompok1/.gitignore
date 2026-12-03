@@ -41,3 +41,34 @@ example
 # generated native folders
 /ios
 /android
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python environment and cache
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Tesseract installer
+tesseract-ocr-w64-setup-*.exe
+
+# OCR debug output
+ai_backend/debug_ocr/
+
+# Personal transaction evidence
+ai_backend/*.jpg
+ai_backend/*.jpeg
+ai_backend/*.png
+
+# Private dataset and archive
+ai_backend/dataset/iuran_reference_*.csv
+ai_backend/KasOrmawa_AI_Dataset_Paket.zip

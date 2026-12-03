@@ -11,7 +11,8 @@ import Header from '../../components/Header';
 const MAX_INCOME_LIMIT = 1_000_000_000;
 
 export default function TambahPemasukan() {
-  const { addTransaction } = useFinance();
+  const { addTransactionWithAnalysis } = useFinance();
+  const [isSaving, setIsSaving] = useState(false);
   const [source, setSource] = useState('');
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState<Date | null>(null);
@@ -100,13 +101,16 @@ export default function TambahPemasukan() {
         <Action label="Batal" outline onPress={handleCancel} />
 
         <Action
-          label="Simpan"
-          disabled={!isFormComplete}
-          onPress={() => {
+          label={isSaving ? 'Memeriksa...' : 'Simpan'}
+          disabled={!isFormComplete || isSaving}
+          onPress={async () => {
             const value = Number(amount.replace(/\D/g, ''));
 
             if (!source.trim() || !amount.trim() || !date) {
-              Alert.alert('Data belum lengkap', 'Isi sumber pemasukan, nominal, dan tanggal terlebih dahulu.');
+              Alert.alert(
+                'Data belum lengkap',
+                'Isi sumber pemasukan, nominal, dan tanggal terlebih dahulu.'
+              );
               return;
             }
 
@@ -121,22 +125,46 @@ export default function TambahPemasukan() {
             }
 
             if (!proof.trim()) {
-              setProofError('bukti foto pemasukan wajib dilampirkan');
+              setProofError('Bukti foto pemasukan wajib dilampirkan.');
               return;
             }
 
-            addTransaction({
-              type: 'Pemasukan',
-              source: source.trim(),
-              amount: value,
-              date: formatDate(date),
-              description: note.trim() || source.trim(),
-              note: note.trim(),
-              proof,
-            });
+            setIsSaving(true);
 
-            Alert.alert('Berhasil', 'Pemasukan berhasil dicatat');
-            goBackToPrevious();
+            try {
+              const result = await addTransactionWithAnalysis({
+                type: 'Pemasukan',
+                source: source.trim(),
+                amount: value,
+                date: formatDate(date),
+                description: note.trim() || source.trim(),
+                note: note.trim(),
+                proof,
+              });
+
+              const messages = {
+                normal: 'Pemeriksaan AI: tidak ditemukan indikasi anomali.',
+                needs_review: 'Pemeriksaan AI: transaksi perlu ditinjau oleh bendahara.',
+                suspected_anomaly: 'Pemeriksaan AI: transaksi terindikasi anomali. Periksa bukti dan detail transaksi.',
+                analysis_failed: 'Transaksi berhasil dicatat, tetapi pemeriksaan AI belum berhasil dilakukan.',
+              };
+
+              Alert.alert(
+                'Berhasil',
+                `Pemasukan berhasil dicatat.\n\n${messages[result.status]}`
+              );
+
+              goBackToPrevious();
+            } catch (error) {
+              console.error('Gagal menyimpan pemasukan:', error);
+
+              Alert.alert(
+                'Gagal',
+                'Pemasukan tidak berhasil disimpan ke database.'
+              );
+            } finally {
+              setIsSaving(false);
+            }
           }}
         />
       </View>

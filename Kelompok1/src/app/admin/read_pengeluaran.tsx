@@ -8,7 +8,8 @@ import { useFinance } from '../../context/finance-context';
 import { featureStyles } from '../../../assets/styles/finance-features';
 
 export default function CatatPengeluaran() {
-  const { addTransaction } = useFinance();
+  const { addTransactionWithAnalysis } = useFinance();
+  const [isSaving, setIsSaving] = useState(false);
   const [source, setSource] = useState('');
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState<Date | null>(null);
@@ -67,9 +68,9 @@ export default function CatatPengeluaran() {
         <Action label="Batal" outline onPress={resetForm} />
 
         <Action
-          label="Simpan"
-          disabled={!isFormComplete}
-          onPress={() => {
+          label={isSaving ? 'Memeriksa...' : 'Simpan'}
+          disabled={!isFormComplete || isSaving}
+          onPress={async () => {
             const value = Number(amount.replace(/\D/g, ''));
 
             if (!Number.isFinite(value) || value <= 0) {
@@ -87,22 +88,45 @@ export default function CatatPengeluaran() {
               return;
             }
 
-            addTransaction({
-              type: 'Pengeluaran',
-              source: source.trim(),
-              amount: value,
-              date: formatDate(date),
-              description: note.trim() || source.trim(),
-              note: note.trim(),
-              proof,
-            });
+            setIsSaving(true);
 
-            Alert.alert('Berhasil', 'Pengeluaran berhasil dicatat.');
+            try {
+              const result = await addTransactionWithAnalysis({
+                type: 'Pengeluaran',
+                source: source.trim(),
+                amount: value,
+                date: formatDate(date),
+                description: note.trim() || source.trim(),
+                note: note.trim(),
+                proof,
+              });
 
-            if (router.canGoBack()) {
-              router.back();
-            } else {
-              router.replace('/admin/dashboard' as never);
+              const messages = {
+                normal: 'Pemeriksaan AI: tidak ditemukan indikasi anomali.',
+                needs_review: 'Pemeriksaan AI: transaksi perlu ditinjau oleh bendahara.',
+                suspected_anomaly: 'Pemeriksaan AI: transaksi terindikasi anomali. Periksa bukti dan detail transaksi.',
+                analysis_failed: 'Transaksi berhasil dicatat, tetapi pemeriksaan AI belum berhasil dilakukan.',
+              };
+
+              Alert.alert(
+                'Berhasil',
+                `Pengeluaran berhasil dicatat.\n\n${messages[result.status]}`
+              );
+
+              if (router.canGoBack()) {
+                router.back();
+              } else {
+                router.replace('/admin/dashboard' as never);
+              }
+            } catch (error) {
+              console.error('Gagal menyimpan pengeluaran:', error);
+
+              Alert.alert(
+                'Gagal',
+                'Pengeluaran tidak berhasil disimpan ke database.'
+              );
+            } finally {
+              setIsSaving(false);
             }
           }}
         />

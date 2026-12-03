@@ -1,0 +1,6 @@
+transaction_date,transaction_type,category,amount,source
+2026-11-01,expense,consumption,150000,Toko A
+2026-11-02,expense,stationery,75000,Toko B
+2026-11-03,income,dues,500000,Member A
+2026-11-04,expense,printing,50000,Toko C
+2026-11-05,income,dues,250000,Member B
