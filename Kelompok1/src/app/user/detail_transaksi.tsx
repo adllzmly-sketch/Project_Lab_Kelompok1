@@ -2,6 +2,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { FinancePage, money } from '../../components/finance-ui';
+import { readEvidenceList } from '../../components/evidence-picker';
 import { useFinance } from '../../context/finance-context';
 
 export default function DetailTransaksi() {
@@ -18,14 +19,7 @@ export default function DetailTransaksi() {
   }
 
   const isIncome = item.type === 'Pemasukan';
-  const proofs: string[] = Array.isArray(item.proof)
-    ? item.proof
-    : item.proof
-      ? String(item.proof)
-          .split(',')
-          .map((p) => p.trim())
-          .filter(Boolean)
-      : [];
+  const proofs = readEvidenceList(item.proof);
 
   return (
     <FinancePage title="Detail Transaksi" role="user">
@@ -48,13 +42,13 @@ export default function DetailTransaksi() {
 
         {proofs.length > 0 ? (
           <View style={styles.proofsContainer}>
-            {proofs.map((uri, index) => (
-              <Image
-                key={index}
-                source={{ uri }}
-                resizeMode="cover"
-                style={styles.proofImage}
-              />
+            {proofs.map((proof, index) => proof.isDocument && !proof.mimeType?.startsWith('image/') ? (
+              <View key={`${proof.uri}-${index}`} style={styles.proofFile}>
+                <Ionicons name="document-outline" size={22} color="#2563EB" />
+                <Text style={styles.proofFileText}>{proof.name || `Dokumen bukti ${index + 1}`}</Text>
+              </View>
+            ) : (
+              <Image key={`${proof.uri}-${index}`} source={{ uri: proof.uri }} resizeMode="contain" style={styles.proofImage} />
             ))}
           </View>
         ) : (
@@ -147,11 +141,13 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   proofImage: {
-    width: 68,
-    height: 68,
+    width: '100%',
+    height: 220,
     borderRadius: 12,
     backgroundColor: '#F1F5F9',
   },
+  proofFile: { minWidth: 120, minHeight: 72, padding: 12, borderRadius: 12, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center', gap: 5 },
+  proofFileText: { color: '#2563EB', fontSize: 11, fontWeight: '600' },
   proofsPlaceholderRow: {
     flexDirection: 'row',
     gap: 12,

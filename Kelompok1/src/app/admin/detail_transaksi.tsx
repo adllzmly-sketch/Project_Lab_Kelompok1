@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 import { FinancePage, money } from '../../components/finance-ui';
-import { readEvidence } from '../../components/evidence-picker';
+import { readEvidenceList } from '../../components/evidence-picker';
 import { useFinance } from '../../context/finance-context';
 import { useAppTheme } from '../../context/theme-context';
 import { featureStyles } from '../../../assets/styles/finance-features';
@@ -32,9 +32,7 @@ export default function DetailTransaksi() {
     );
   }
 
-  const evidence = readEvidence(item.proof);
-
-  const proofIsImage = evidence && (evidence.isDocument ? evidence.mimeType?.startsWith('image/') : true);
+  const evidences = readEvidenceList(item.proof);
 
   return (
     <FinancePage title="Detail Transaksi">
@@ -54,14 +52,17 @@ export default function DetailTransaksi() {
       <View style={featureStyles.detailField}>
         <Text style={featureStyles.detailLabel}>Bukti</Text>
 
-        {proofIsImage && evidence ? (
-          <Image source={{ uri: evidence.uri }} resizeMode="contain" style={featureStyles.evidenceImage} />
-        ) : evidence?.isDocument ? (
-          <Pressable onPress={() => void Linking.openURL(evidence.uri)} style={featureStyles.evidenceOpen}>
-            <Text style={featureStyles.evidenceOpenText}>Buka file: {evidence.name}</Text>
-          </Pressable>
-        ) : (
-          <Text style={featureStyles.evidenceEmpty}>{item.proof || 'Tidak ada bukti terlampir'}</Text>
+        {evidences.length ? evidences.map((evidence, index) => {
+          const isImage = !evidence.isDocument || evidence.mimeType?.startsWith('image/');
+          return isImage ? (
+            <Image key={`${evidence.uri}-${index}`} source={{ uri: evidence.uri }} resizeMode="contain" style={[featureStyles.evidenceImage, { marginBottom: 10 }]} />
+          ) : (
+            <Pressable key={`${evidence.uri}-${index}`} onPress={() => void Linking.openURL(evidence.uri)} style={[featureStyles.evidenceOpen, { marginBottom: 10 }]}>
+              <Text style={featureStyles.evidenceOpenText}>Buka file: {evidence.name || `Bukti ${index + 1}`}</Text>
+            </Pressable>
+          );
+        }) : (
+          <Text style={featureStyles.evidenceEmpty}>Tidak ada bukti terlampir</Text>
         )}
       </View>
 

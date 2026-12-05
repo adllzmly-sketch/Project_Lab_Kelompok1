@@ -19,26 +19,44 @@ export type Evidence = {
 
 export function readEvidence(value: string): Evidence | null {
   if (!value) return null;
-
   try {
     const stored = JSON.parse(value) as StoredDocument;
-
-    if (stored.kind === 'document' && stored.uri) {
-      return {
-        uri: stored.uri,
-        name: stored.name,
-        mimeType: stored.mimeType,
-        isDocument: true,
-      };
+    if (stored && stored.kind === 'document' && stored.uri) {
+      return { uri: stored.uri, name: stored.name, mimeType: stored.mimeType, isDocument: true };
     }
   } catch {
-    /* Existing camera/gallery records store a plain URI. */
+    // Bukti lama disimpan sebagai URI biasa.
   }
+  return { uri: value.trim(), isDocument: false };
+}
 
-  return {
-    uri: value,
-    isDocument: false,
-  };
+/** Membaca URI tunggal, daftar URI, dan format JSON array/objek. */
+export function readEvidenceList(value: string | string[] | null | undefined): Evidence[] {
+  if (!value) return [];
+  if (Array.isArray(value)) return value.flatMap((entry) => readEvidenceList(entry));
+
+  const raw = String(value).trim();
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed.flatMap((entry) => {
+        if (typeof entry === 'string') return readEvidenceList(entry);
+        if (entry && typeof entry === 'object' && 'uri' in entry) {
+          const file = entry as { uri: string; name?: string; mimeType?: string; kind?: string };
+          return [{ uri: file.uri, name: file.name, mimeType: file.mimeType, isDocument: file.kind === 'document' || !!file.mimeType }];
+        }
+        return [];
+      });
+    }
+    if (parsed && typeof parsed === 'object' && 'uri' in parsed) {
+      const file = parsed as { uri: string; name?: string; mimeType?: string; kind?: string };
+      return [{ uri: file.uri, name: file.name, mimeType: file.mimeType, isDocument: file.kind === 'document' || !!file.mimeType }];
+    }
+  } catch {
+    // Bukan JSON: bisa berupa URI biasa atau URI dipisahkan koma.
+  }
+  return raw.split(',').map((uri) => uri.trim()).filter(Boolean).map((uri) => ({ uri, isDocument: false }));
 }
 
 export function EvidencePicker({ value, onChange, error }: { value: string; onChange: (value: string) => void; error?: string }) {

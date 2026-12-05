@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Dimensions, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, usePathname } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const NAVY = '#0B1B3F';
 const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -32,6 +33,8 @@ const userMenuItems = [
 ] as const;
 
 export default function Header({ role }: HeaderProps) {
+  const insets = useSafeAreaInsets();
+  const headerHeight = 48 + insets.top;
   const pathname = usePathname();
   const inferredRole: HeaderRole = role ?? (pathname.startsWith('/user') ? 'user' : 'admin');
   const activeMenu = getActiveMenu(pathname, inferredRole);
@@ -72,7 +75,7 @@ export default function Header({ role }: HeaderProps) {
 
   return (
     <>
-      <View style={styles.header}>
+      <View style={[styles.header, { height: headerHeight, paddingTop: insets.top }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={menuOpen ? 'Tutup menu' : 'Buka menu'}
@@ -101,7 +104,7 @@ export default function Header({ role }: HeaderProps) {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Tutup menu"
-          style={styles.backdrop}
+          style={[styles.backdrop, { top: headerHeight }]}
           onPress={closeMenu}
         />
       ) : null}
@@ -111,6 +114,7 @@ export default function Header({ role }: HeaderProps) {
         style={[
           styles.sidebar,
           {
+            top: headerHeight,
             width: SIDEBAR_WIDTH,
             transform: [{ translateX: slideAnim }],
           },

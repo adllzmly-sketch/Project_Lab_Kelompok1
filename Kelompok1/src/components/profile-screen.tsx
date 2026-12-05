@@ -315,13 +315,13 @@ const s = StyleSheet.create({
 
   inputLabel: { color: '#64748b', fontSize: 10, fontWeight: '600' },
   input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, fontSize: 12, color: navy },
-  btnSave: { flex: 1, backgroundColor: navy, paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
+  btnSave: { flex: 1, backgroundColor: blue, paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
   btnSaveText: { color: '#fff', fontSize: 11, fontWeight: '700' },
   btnCancel: { flex: 1, backgroundColor: '#94a3b8', paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
   btnCancelText: { color: '#fff', fontSize: 11, fontWeight: '700' },
 
-  btnEdit: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, paddingVertical: 8, borderWidth: 1, borderColor: blue, borderRadius: 8, backgroundColor: '#fff' },
-  btnEditText: { color: blue, fontSize: 11, fontWeight: '600' },
+  btnEdit: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, paddingVertical: 8, borderWidth: 1, borderColor: blue, borderRadius: 8, backgroundColor: blue },
+  btnEditText: { color: '#fff', fontSize: 11, fontWeight: '600' },
 
   logout: { marginTop: 32, height: 48, borderRadius: 12, backgroundColor: navy, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   logoutText: { color: '#fff', fontSize: 14, fontWeight: '700' },
