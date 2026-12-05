@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { FinancePage, money, TransactionRow, navy } from './finance-ui';
 import { useFinance } from '../context/finance-context';
 import { useAppTheme } from '../context/theme-context';
+import { auth } from '@/lib/firebase';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
@@ -12,6 +14,25 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
   const { colorScheme } = useAppTheme();
   const isDarkMode = colorScheme === 'dark';
   const { transactions, getAccount } = useFinance();
+  const accountName = getAccount(role).name;
+
+  const [displayName, setDisplayName] = useState(accountName);
+  const [profilePhoto, setProfilePhoto] = useState<string | null>(auth.currentUser?.photoURL ?? null);
+  const [photoError, setPhotoError] = useState(false);
+
+  useEffect(() => {
+    if (role !== 'user') return;
+
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setDisplayName(user?.displayName || accountName);
+
+      const googlePhoto = user?.photoURL || user?.providerData.find((provider) => provider.providerId === 'google.com')?.photoURL;
+
+      setProfilePhoto(googlePhoto || null);
+    });
+
+    return unsubscribe;
+  }, [role, accountName]);
   const [showBalance, setShowBalance] = useState(true);
   const income = transactions.filter((x) => x.type === 'Pemasukan').reduce((sum, x) => sum + x.amount, 0);
   const expense = transactions.filter((x) => x.type === 'Pengeluaran').reduce((sum, x) => sum + x.amount, 0);
@@ -38,10 +59,10 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
     <FinancePage title="Dashboard" role={role}>
       <View style={styles.greeting}>
         <View style={[styles.avatar, isDarkMode && styles.avatarDark]}>
-          <Ionicons name="person-outline" size={22} color={navy} />
+          {profilePhoto && !photoError ? <Image source={{ uri: profilePhoto }} style={styles.avatarImage} onError={() => setPhotoError(true)} /> : <Ionicons name="person" size={24} color={navy} />}
         </View>
         <View style={styles.greetingInfo}>
-          <Text style={[styles.hello, isDarkMode && styles.textDark]}>Halo, {getAccount(role).name}</Text>
+          <Text style={[styles.hello, isDarkMode && styles.textDark]}>Halo, {displayName}</Text>
           <Text style={[styles.role, isDarkMode && styles.mutedDark]}>{role === 'admin' ? 'Administrator' : 'Anggota'}</Text>
         </View>
       </View>
@@ -88,8 +109,14 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
         <View style={[styles.chartCard, isDarkMode && styles.cardDark]}>
           <Text style={[styles.cardTitle, isDarkMode && styles.textDark]}>Grafik Pemasukan & Pengeluaran</Text>
           <View style={styles.legendRow}>
-            <View style={styles.legendItem}><View style={styles.incomeDot} /><Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pemasukan</Text></View>
-            <View style={styles.legendItem}><View style={styles.expenseDot} /><Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pengeluaran</Text></View>
+            <View style={styles.legendItem}>
+              <View style={styles.incomeDot} />
+              <Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pemasukan</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={styles.expenseDot} />
+              <Text style={[styles.legendText, isDarkMode && styles.mutedDark]}>Pengeluaran</Text>
+            </View>
           </View>
           <View style={styles.chartBars}>
             {chartData.map((item) => (
@@ -107,8 +134,13 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
 
       {role === 'admin' ? (
         <Pressable onPress={() => router.push('/admin/deteksi-anomali' as never)} style={({ pressed }) => [styles.anomalyCard, pressed && { opacity: 0.8 }]} accessibilityRole="button">
-          <View style={styles.anomalyIcon}><Ionicons name="warning-outline" size={20} color="#9A762C" /></View>
-          <View style={styles.anomalyCopy}><Text style={styles.anomalyTitle}>Anomali Terdeteksi</Text><Text style={styles.anomalyHint}>Ketuk untuk meninjau</Text></View>
+          <View style={styles.anomalyIcon}>
+            <Ionicons name="warning-outline" size={20} color="#9A762C" />
+          </View>
+          <View style={styles.anomalyCopy}>
+            <Text style={styles.anomalyTitle}>Anomali Terdeteksi</Text>
+            <Text style={styles.anomalyHint}>Ketuk untuk meninjau</Text>
+          </View>
           <Ionicons name="chevron-forward" size={18} color="#8290A6" />
         </Pressable>
       ) : null}
@@ -117,7 +149,11 @@ export function FinanceDashboard({ role }: { role: 'admin' | 'user' }) {
 }
 
 function QuickAction({ label, path }: { label: string; path: string }) {
-  return <Pressable onPress={() => router.push(path as never)} style={({ pressed }) => [styles.quickAction, pressed && { opacity: 0.75 }]}><Text style={styles.quickActionText}>{label}</Text></Pressable>;
+  return (
+    <Pressable onPress={() => router.push(path as never)} style={({ pressed }) => [styles.quickAction, pressed && { opacity: 0.75 }]}>
+      <Text style={styles.quickActionText}>{label}</Text>
+    </Pressable>
+  );
 }
 
 function parseDate(value: string) {
@@ -139,6 +175,11 @@ function parseDate(value: string) {
 const styles = StyleSheet.create({
   greeting: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   avatar: { width: 46, height: 46, borderRadius: 12, backgroundColor: '#EAE6DA', alignItems: 'center', justifyContent: 'center' },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 12,
+  },
   avatarDark: { backgroundColor: '#D9D4C8' },
   greetingInfo: { gap: 2 },
   hello: { fontSize: 16, color: navy, fontWeight: '700' },

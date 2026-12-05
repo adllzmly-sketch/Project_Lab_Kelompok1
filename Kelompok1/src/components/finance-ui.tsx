@@ -1,13 +1,5 @@
 import { ReactNode } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,8 +13,7 @@ export const muted = '#D8D5CC';
 export const pale = '#F5F4F1';
 
 export const money = (value: number) => `Rp ${value.toLocaleString('id-ID')}`;
-export const formatNominalInput = (value: string) =>
-  value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+export const formatNominalInput = (value: string) => value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 type FinancePageProps = {
   title: string;
@@ -33,14 +24,7 @@ type FinancePageProps = {
   headerAction?: ReactNode;
 };
 
-export function FinancePage({
-  title,
-  children,
-  role,
-  hideLogout = false,
-  scrollable = true,
-  headerAction,
-}: FinancePageProps) {
+export function FinancePage({ title, children, role, hideLogout = false, scrollable = true, headerAction }: FinancePageProps) {
   const pathname = usePathname();
 
   const { colorScheme } = useAppTheme();
@@ -49,26 +33,19 @@ export function FinancePage({
 
   return (
     <SafeAreaView edges={['top']} style={[s.screen, isDarkMode && s.screenDark]}>
-      <StatusBar barStyle="light-content" backgroundColor="#193779" />
+      <StatusBar barStyle="light-content" />
       <Header role={inferredRole} hideLogout={hideLogout} />
 
       <View style={s.body}>
-        <ScrollView
-          scrollEnabled={scrollable}
-          style={[s.main, isDarkMode && s.mainDark, s.mainWithHeader]}
-          contentContainerStyle={s.contentWithHeader}
-          keyboardShouldPersistTaps="handled"
-        >
+        <ScrollView scrollEnabled={scrollable} style={[s.main, isDarkMode && s.mainDark, s.mainWithHeader]} contentContainerStyle={s.contentWithHeader} keyboardShouldPersistTaps="handled">
           {title !== 'Dashboard' ? (
             <View style={s.heading}>
               <Text style={[s.title, isDarkMode && s.titleDark]}>{title}</Text>
             </View>
           ) : null}
-          {headerAction ? (
-            <View style={{ alignItems: 'flex-end', marginBottom: 8 }}>
-              {headerAction}
-            </View>
-          ) : null}
+
+          {headerAction ? <View style={{ alignItems: 'flex-end', marginBottom: 8 }}>{headerAction}</View> : null}
+
           {children}
         </ScrollView>
       </View>
@@ -76,16 +53,7 @@ export function FinancePage({
   );
 }
 
-export function Field({
-  label,
-  placeholder,
-  multiline,
-  value,
-  onChangeText,
-  keyboardType,
-  error,
-  leftIcon,
-}: any) {
+export function Field({ label, placeholder, multiline, value, onChangeText, keyboardType, error, leftIcon }: any) {
   const { colorScheme } = useAppTheme();
   const isDarkMode = colorScheme === 'dark';
 
@@ -95,78 +63,25 @@ export function Field({
       {leftIcon && !multiline ? (
         <View style={s.inputWithIcon}>
           <Ionicons name={leftIcon} size={18} color="#788191" />
-          <TextInput
-            style={s.inputInner}
-            placeholder={placeholder}
-            placeholderTextColor="#788191"
-            value={value}
-            onChangeText={onChangeText}
-            keyboardType={keyboardType}
-          />
+          <TextInput style={s.inputInner} placeholder={placeholder} placeholderTextColor="#788191" value={value} onChangeText={onChangeText} keyboardType={keyboardType} />
         </View>
       ) : (
-        <TextInput
-          style={[s.input, multiline && s.multiline]}
-          placeholder={placeholder}
-          placeholderTextColor="#788191"
-          value={value}
-          onChangeText={onChangeText}
-          multiline={multiline}
-          keyboardType={keyboardType}
-        />
+        <TextInput style={[s.input, multiline && s.multiline]} placeholder={placeholder} placeholderTextColor="#788191" value={value} onChangeText={onChangeText} multiline={multiline} keyboardType={keyboardType} />
       )}
-      {error ? (
-        <Text style={{ color: '#ef4444', fontSize: 11, marginTop: 4 }}>
-          {error}
-        </Text>
-      ) : null}
+      {error ? <Text style={{ color: '#ef4444', fontSize: 11, marginTop: 4 }}>{error}</Text> : null}
     </View>
   );
 }
 
-export function Action({
-  label,
-  onPress,
-  outline = false,
-  disabled = false,
-}: {
-  label: string;
-  onPress: () => void;
-  outline?: boolean;
-  disabled?: boolean;
-}) {
+export function Action({ label, onPress, outline = false, disabled = false }: { label: string; onPress: () => void; outline?: boolean; disabled?: boolean }) {
   return (
-    <Pressable
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [
-        s.action,
-        outline ? s.outline : s.filled,
-        disabled && !outline && s.actionDisabled,
-        pressed && { opacity: 0.75 },
-      ]}
-    >
-      <Text
-        style={[
-          s.actionText,
-          outline && { color: navy },
-          disabled && !outline && s.actionTextDisabled,
-        ]}
-      >
-        {label}
-      </Text>
+    <Pressable accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.action, outline ? s.outline : s.filled, disabled && !outline && s.actionDisabled, pressed && { opacity: 0.75 }]}>
+      <Text style={[s.actionText, outline && { color: navy }, disabled && !outline && s.actionTextDisabled]}>{label}</Text>
     </Pressable>
   );
 }
 
-export function SectionCard({
-  title,
-  children,
-}: {
-  title?: string;
-  children: ReactNode;
-}) {
+export function SectionCard({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <View style={s.card}>
       {title ? <Text style={s.cardTitle}>{title}</Text> : null}
@@ -175,25 +90,16 @@ export function SectionCard({
   );
 }
 
-export function TransactionRow({
-  item,
-  onPress,
-}: {
-  item: Transaction;
-  onPress: () => void;
-}) {
+export function TransactionRow({ item, onPress }: { item: Transaction; onPress: () => void }) {
   return (
-    <Pressable
-      style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}
-      onPress={onPress}
-    >
+    <Pressable style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]} onPress={onPress}>
       <Text style={s.rowDate}>{item.date}</Text>
       <View style={s.rowMain}>
         <View style={{ flex: 1 }}>
           <Text style={s.rowType}>{item.type}</Text>
           <Text style={s.rowDesc}>{item.description}</Text>
         </View>
-        <Text style={s.rowAmount}>{money(item.amount)}  ›</Text>
+        <Text style={s.rowAmount}>{money(item.amount)} ›</Text>
       </View>
     </Pressable>
   );

@@ -1,4 +1,4 @@
-import React, { ComponentProps, ReactNode, useState } from 'react';
+import React, { ComponentProps, ReactNode, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, Image, TextInput, Alert, useWindowDimensions, ScrollView, Modal, Switch } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +7,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { blue, FinancePage, navy } from './finance-ui';
 import { useAppTheme } from '../context/theme-context';
 import { useFinance } from '../context/finance-context';
+import { signOut } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type Section = 'akun' | 'tentang';
@@ -20,15 +22,22 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
 
   const admin = role === 'admin';
 
- 
   const { getAccount, updateProfile, updateProfilePhoto, updateUsername } = useFinance();
   const account = getAccount(role);
-  const nama = account.name;
-  const username = account.username;
-  const email = account.email;
-  const profileImage = account.photo || null;
-  const roleName = admin ? 'Administrator' : 'User / Anggota';
 
+  const googleUser = !admin ? auth.currentUser : null;
+
+  const nama = googleUser?.displayName || account.name;
+  const username = googleUser ? 'Akun Google' : account.username;
+  const email = googleUser?.email || account.email;
+  const profileImage = googleUser?.photoURL || account.photo || null;
+  const [profileImageError, setProfileImageError] = useState(false);
+
+  useEffect(() => {
+    setProfileImageError(false);
+  }, [profileImage]);
+
+  const roleName = admin ? 'Administrator' : 'User / Anggota';
   const [open, setOpen] = useState<Section | null>(null);
   const toggle = (section: Section) => setOpen((current) => (current === section ? null : section));
 
@@ -38,7 +47,6 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
-  
   const handlePickImage = async () => {
     try {
       const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -83,9 +91,19 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
     Alert.alert('Berhasil', 'Informasi profil berhasil disimpan!');
   };
 
-  const confirmLogout = () => {
-    setShowLogoutModal(false);
-    router.replace('/login');
+  const confirmLogout = async () => {
+    try {
+      setShowLogoutModal(false);
+
+      if (auth.currentUser) {
+        await signOut(auth);
+      }
+
+      router.replace('/login');
+    } catch (error) {
+      console.error('Logout Error:', error);
+      Alert.alert('Gagal Logout', 'Terjadi kesalahan saat keluar dari akun.');
+    }
   };
 
   const toggleTheme = async (darkMode: boolean) => {
@@ -99,22 +117,22 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
 
   return (
     <FinancePage title="Profile" role={role} hideLogout>
-      <ScrollView 
-        contentContainerStyle={[s.container, { backgroundColor: isDarkMode ? '#111827' : (admin ? '#F5F4F1' : '#ffffff') }, isLargeScreen && s.containerLarge]} 
-        showsVerticalScrollIndicator={false}
-        bounces={false}
-      >
-       
+      <ScrollView contentContainerStyle={[s.container, { backgroundColor: isDarkMode ? '#111827' : admin ? '#F5F4F1' : '#ffffff' }, isLargeScreen && s.containerLarge]} showsVerticalScrollIndicator={false} bounces={false}>
         <View style={s.header}>
-          <Pressable 
-            onPress={handlePickImage} 
-            style={({ pressed }) => [{ opacity: pressed ? 0.8 : 1 }, s.avatarWrap]}
-          >
+          <Pressable onPress={handlePickImage} style={({ pressed }) => [{ opacity: pressed ? 0.8 : 1 }, s.avatarWrap]}>
             <View style={s.avatar}>
-              {profileImage ? (
-                <Image source={{ uri: profileImage }} style={{ width: '100%', height: '100%' }} />
+              {profileImage && !profileImageError ? (
+                <Image
+                  source={{ uri: profileImage }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: 48,
+                  }}
+                  onError={() => setProfileImageError(true)}
+                />
               ) : (
-                <Ionicons name="person-outline" size={44} color={navy} />
+                <Ionicons name="person" size={44} color={navy} />
               )}
             </View>
             <View style={s.badgeOverlay}>
@@ -125,34 +143,15 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
           <Text style={[s.name, isDarkMode && { color: '#f8fafc' }]}>{nama}</Text>
         </View>
 
-       
         <View style={[s.contentWrapper, isLargeScreen && s.contentWrapperLarge]}>
-          <MenuCard 
-            icon="person-outline" 
-            label="Informasi Akun" 
-            expanded={open === 'akun'} 
-            onPress={() => toggle('akun')}
-            dark={isDarkMode}
-          >
+          <MenuCard icon="person-outline" label="Informasi Akun" expanded={open === 'akun'} onPress={() => toggle('akun')} dark={isDarkMode}>
             {isEditing ? (
               <View style={{ gap: 10, paddingVertical: 4 }}>
                 <Text style={s.inputLabel}>Nama Lengkap</Text>
-                <TextInput 
-                  style={s.input} 
-                  value={tempNama} 
-                  onChangeText={setTempNama} 
-                  placeholder="Masukkan nama" 
-                  placeholderTextColor="#94a3b8"
-                />
+                <TextInput style={s.input} value={tempNama} onChangeText={setTempNama} placeholder="Masukkan nama" placeholderTextColor="#94a3b8" />
 
                 <Text style={s.inputLabel}>Username</Text>
-                <TextInput 
-                  style={s.input} 
-                  value={tempUsername} 
-                  onChangeText={setTempUsername} 
-                  placeholder="Masukkan username" 
-                  placeholderTextColor="#94a3b8"
-                />
+                <TextInput style={s.input} value={tempUsername} onChangeText={setTempUsername} placeholder="Masukkan username" placeholderTextColor="#94a3b8" />
 
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 4 }}>
                   <Pressable onPress={handleSaveInfo} style={s.btnSave}>
@@ -170,22 +169,18 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
                 <InfoRow label="Email" value={email} dark={isDarkMode} />
                 <InfoRow label="Role" value={roleName} dark={isDarkMode} />
                 <InfoRow label="Status" value="Aktif" last dark={isDarkMode} />
-                
-                <Pressable onPress={handleOpenEdit} style={s.btnEdit}>
-                  <Ionicons name="create-outline" size={14} color={blue} />
-                  <Text style={s.btnEditText}>Edit Nama & Username</Text>
-                </Pressable>
+
+                {!googleUser && (
+                  <Pressable onPress={handleOpenEdit} style={s.btnEdit}>
+                    <Ionicons name="create-outline" size={14} color={blue} />
+                    <Text style={s.btnEditText}>Edit Nama & Username</Text>
+                  </Pressable>
+                )}
               </View>
             )}
           </MenuCard>
 
-          <MenuCard 
-            icon="information-circle-outline" 
-            label="Tentang Aplikasi" 
-            expanded={open === 'tentang'} 
-            onPress={() => toggle('tentang')}
-            dark={isDarkMode}
-          >
+          <MenuCard icon="information-circle-outline" label="Tentang Aplikasi" expanded={open === 'tentang'} onPress={() => toggle('tentang')} dark={isDarkMode}>
             <InfoRow label="Nama Aplikasi" value="KASINO" dark={isDarkMode} />
             <InfoRow label="Kepanjangan" value="Kas Informasi Organisasi" dark={isDarkMode} />
             <InfoRow label="Versi" value={appVersion} dark={isDarkMode} />
@@ -194,41 +189,25 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
             </Text>
           </MenuCard>
 
-          {!admin ? <View style={[s.themeRow, { backgroundColor: isDarkMode ? '#202b3e' : '#f8fafc', borderColor: isDarkMode ? '#38465e' : '#e2e8f0' }]}> 
-            <View style={s.themeInfo}>
-              <Text style={[s.themeTitle, { color: isDarkMode ? '#fff' : navy }]}>Mode {isDarkMode ? 'Gelap' : 'Terang'}</Text>
-              <Text style={[s.themeSubtitle, { color: isDarkMode ? '#c1ccdd' : '#64748b' }]}>Ubah tampilan aplikasi</Text>
+          {!admin ? (
+            <View style={[s.themeRow, { backgroundColor: isDarkMode ? '#202b3e' : '#f8fafc', borderColor: isDarkMode ? '#38465e' : '#e2e8f0' }]}>
+              <View style={s.themeInfo}>
+                <Text style={[s.themeTitle, { color: isDarkMode ? '#fff' : navy }]}>Mode {isDarkMode ? 'Gelap' : 'Terang'}</Text>
+                <Text style={[s.themeSubtitle, { color: isDarkMode ? '#c1ccdd' : '#64748b' }]}>Ubah tampilan aplikasi</Text>
+              </View>
+              <Switch accessibilityLabel="Aktifkan mode gelap" value={isDarkMode} onValueChange={toggleTheme} trackColor={{ false: '#cbd5e1', true: blue }} thumbColor={isDarkMode ? '#fff' : '#f8fafc'} />
             </View>
-            <Switch
-              accessibilityLabel="Aktifkan mode gelap"
-              value={isDarkMode}
-              onValueChange={toggleTheme}
-              trackColor={{ false: '#cbd5e1', true: blue }}
-              thumbColor={isDarkMode ? '#fff' : '#f8fafc'}
-            />
-          </View> : null}
+          ) : null}
 
-         
           {admin ? <View style={s.profileSpacer} /> : null}
-          <Pressable 
-            accessibilityRole="button" 
-            accessibilityLabel="Logout" 
-            onPress={() => setShowLogoutModal(true)} 
-            style={({ pressed }) => [s.logout, pressed && { opacity: 0.85 }]}
-          >
+          <Pressable accessibilityRole="button" accessibilityLabel="Logout" onPress={() => setShowLogoutModal(true)} style={({ pressed }) => [s.logout, pressed && { opacity: 0.85 }]}>
             <Ionicons name="log-out-outline" size={18} color="#D5B05F" />
             <Text style={s.logoutText}>Logout</Text>
           </Pressable>
         </View>
       </ScrollView>
 
-     
-      <Modal
-        visible={showLogoutModal}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowLogoutModal(false)}
-      >
+      <Modal visible={showLogoutModal} transparent animationType="fade" onRequestClose={() => setShowLogoutModal(false)}>
         <View style={s.modalOverlay}>
           <View style={s.modalBox}>
             <View style={s.modalIconWrap}>
@@ -255,13 +234,7 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
 function MenuCard({ icon, label, expanded, onPress, children, dark = false }: { icon: IconName; label: string; expanded: boolean; onPress: () => void; children: ReactNode; dark?: boolean }) {
   return (
     <View style={s.menuWrap}>
-      <Pressable 
-        accessibilityRole="button" 
-        accessibilityState={{ expanded }} 
-        accessibilityLabel={label} 
-        onPress={onPress} 
-        style={({ pressed }) => [s.menu, pressed && { opacity: 0.85 }]}
-      >
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [s.menu, pressed && { opacity: 0.85 }]}>
         <View style={s.menuIcon}>
           <Ionicons name={icon} size={20} color={navy} />
         </View>
@@ -285,6 +258,7 @@ function InfoRow({ label, value, last, dark = false }: { label: string; value: s
 const s = StyleSheet.create({
   container: { paddingBottom: 24, paddingHorizontal: 12, backgroundColor: '#F5F4F1', flexGrow: 1 },
   containerLarge: { alignItems: 'center' },
+  profileSpacer: { height: 16 },
   contentWrapper: { width: '100%', flex: 1 },
   contentWrapperLarge: { width: 650, maxWidth: '100%' },
 
@@ -299,7 +273,8 @@ const s = StyleSheet.create({
   menuIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#F3EFE6', alignItems: 'center', justifyContent: 'center' },
   menuLabel: { flex: 1, color: navy, fontSize: 14, fontWeight: '600' },
 
-  panel: { marginTop: 6, borderRadius: 12, backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#e2e8f0', paddingHorizontal: 14, paddingVertical: 12 }, panelDark: { backgroundColor: '#202b3e', borderColor: '#38465e' },
+  panel: { marginTop: 6, borderRadius: 12, backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#e2e8f0', paddingHorizontal: 14, paddingVertical: 12 },
+  panelDark: { backgroundColor: '#202b3e', borderColor: '#38465e' },
   infoRow: { paddingVertical: 6 },
   infoDivider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#e2e8f0' },
   infoDividerDark: { borderBottomColor: '#38465e' },

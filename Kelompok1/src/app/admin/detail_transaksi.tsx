@@ -50,7 +50,6 @@ export default function DetailTransaksi() {
 
       {detail('Keterangan', item.note || '-')}
 
-      
       <View style={featureStyles.detailField}>
         <Text style={featureStyles.detailLabel}>Bukti</Text>
 

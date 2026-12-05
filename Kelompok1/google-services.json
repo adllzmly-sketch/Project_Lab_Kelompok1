@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "1080285885166",
+    "project_id": "kasormawa",
+    "storage_bucket": "kasormawa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080285885166:android:2cc9e0faf6501d0faab9ff",
+        "android_client_info": {
+          "package_name": "com.kaormawa.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1080285885166-10j12iuj7fk1mqm8c8oepna6pkve57eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCULmhxZSZVEizDyAzKUROMz0BAbBjdhPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1080285885166-10j12iuj7fk1mqm8c8oepna6pkve57eo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080285885166:android:9778412cbad49d94aab9ff",
+        "android_client_info": {
+          "package_name": "com.kasormawa.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1080285885166-2vuhaurogn8bqvqp1hfufcplvskcsa4o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kasormawa.app",
+            "certificate_hash": "429574633de57a7143e377580311272bb13579eb"
+          }
+        },
+        {
+          "client_id": "1080285885166-10j12iuj7fk1mqm8c8oepna6pkve57eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCULmhxZSZVEizDyAzKUROMz0BAbBjdhPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1080285885166-10j12iuj7fk1mqm8c8oepna6pkve57eo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

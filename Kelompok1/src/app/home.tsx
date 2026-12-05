@@ -9,7 +9,6 @@ const MUTED = '#8B9ABE';
 const GREEN = '#39F15B';
 const RED = '#FF3030';
 
-
 const chartData = [
   {
     month: 'Okt',
@@ -23,24 +22,18 @@ const chartData = [
   },
 ];
 
-
 export default function HomeScreen() {
-
   const [showBalance, setShowBalance] = useState(true);
 
   const handleAnomali = () => {
     console.log('Deteksi Anomali diklik');
-
   };
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
-      <StatusBar barStyle="light-content" backgroundColor={NAVY} />
-
+      <StatusBar barStyle="light-content" />
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      
-
         <View style={styles.greeting}>
           <View style={styles.avatar}>
             <Ionicons name="person" size={38} color="#FFFFFF" />
@@ -53,11 +46,9 @@ export default function HomeScreen() {
           </View>
         </View>
 
-      
         <View style={styles.balanceCard}>
           <View style={styles.balanceHeader}>
             <Text style={styles.balanceLabel}>Saldo Kas</Text>
-
 
             <Pressable onPress={() => setShowBalance(!showBalance)} accessibilityRole="button" accessibilityLabel={showBalance ? 'Sembunyikan saldo' : 'Tampilkan saldo'} hitSlop={12}>
               <Ionicons name={showBalance ? 'eye-outline' : 'eye-off-outline'} size={24} color="#FFFFFF" />
@@ -69,9 +60,7 @@ export default function HomeScreen() {
           <Text style={styles.balanceCaption}>Saldo keseluruhan organisasi</Text>
         </View>
 
-      
         <View style={styles.summaryRow}>
-
           <View style={[styles.summaryCard, styles.incomeCard]}>
             <View style={styles.summaryTitleRow}>
               <Text style={styles.incomeTitle}>Pemasukan</Text>
@@ -81,7 +70,6 @@ export default function HomeScreen() {
 
             <Text style={styles.incomeAmount}>Rp.200.000</Text>
           </View>
-
 
           <View style={[styles.summaryCard, styles.expenseCard]}>
             <View style={styles.summaryTitleRow}>
@@ -94,10 +82,8 @@ export default function HomeScreen() {
           </View>
         </View>
 
-
         <View style={styles.chartSection}>
           <Text style={styles.sectionTitle}>Grafik Pemasukan & Pengeluaran</Text>
-
 
           <View style={styles.legend}>
             <View style={styles.legendItem}>
@@ -127,12 +113,10 @@ export default function HomeScreen() {
             </View>
           </View>
 
-
           <View style={styles.chart}>
             {chartData.map((item) => (
               <View key={item.month} style={styles.barGroup}>
                 <View style={styles.bars}>
-
                   <View
                     style={[
                       styles.bar,
@@ -142,7 +126,6 @@ export default function HomeScreen() {
                       },
                     ]}
                   />
-
 
                   <View
                     style={[
@@ -161,7 +144,6 @@ export default function HomeScreen() {
           </View>
         </View>
 
-
         <Pressable style={({ pressed }) => [styles.anomalyCard, pressed && styles.anomalyPressed]} onPress={handleAnomali} accessibilityRole="button" accessibilityLabel="Buka deteksi anomali">
           <Ionicons name="alert-circle-outline" size={25} color={NAVY} />
 
@@ -174,7 +156,6 @@ export default function HomeScreen() {
           <Ionicons name="chevron-forward" size={21} color={NAVY} />
         </Pressable>
 
-       
         <Text style={styles.footer}>KASINO · Kas Informasi Organisasi</Text>
       </ScrollView>
     </SafeAreaView>
@@ -182,16 +163,13 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  
   safeArea: {
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
 
-
   scroll: {
     flex: 1,
-
 
     marginTop: 62,
   },
@@ -201,7 +179,6 @@ const styles = StyleSheet.create({
     paddingTop: 23,
     paddingBottom: 35,
   },
-
 
   greeting: {
     flexDirection: 'row',
@@ -241,7 +218,6 @@ const styles = StyleSheet.create({
 
     fontSize: 12,
   },
-
 
   balanceCard: {
     backgroundColor: NAVY,
@@ -287,7 +263,6 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 
- 
   summaryRow: {
     flexDirection: 'row',
 
@@ -363,7 +338,6 @@ const styles = StyleSheet.create({
 
     marginTop: 5,
   },
-
 
   chartSection: {
     marginBottom: 30,
@@ -456,7 +430,6 @@ const styles = StyleSheet.create({
 
     fontWeight: '600',
   },
-
 
   anomalyCard: {
     minHeight: 76,
