@@ -1,5 +1,6 @@
 {
     "catClapping.enabledCommands": [
         "npx expo start"
-    ]
+    ],
+    "petJudge.defaultCharacter": "cat"
 }

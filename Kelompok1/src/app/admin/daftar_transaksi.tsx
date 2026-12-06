@@ -18,6 +18,7 @@ export default function DaftarTransaksi() {
   const pageRows = rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   return <FinancePage title="Daftar Transaksi" scrollable={false}>
     <FlatList
+      scrollEnabled={false}
       style={featureStyles.list}
       data={pageRows}
       keyExtractor={item => item.id}
