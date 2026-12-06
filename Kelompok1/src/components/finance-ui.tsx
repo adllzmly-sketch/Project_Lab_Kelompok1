@@ -15,10 +15,10 @@ import { Transaction } from '../context/finance-context';
 import { useAppTheme } from '../context/theme-context';
 import Header from './Header';
 
-export const navy = '#0B1B3F';
+export const navy = '#091747';
 export const blue = '#F0EFEB';
 export const muted = '#D8D5CC';
-export const pale = '#F5F4F1';
+export const pale = '#E6F0FF';
 
 export const money = (value: number) => `Rp ${value.toLocaleString('id-ID')}`;
 export const formatNominalInput = (value: string) =>
@@ -200,10 +200,10 @@ export function TransactionRow({
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F5F4F1' },
+  screen: { flex: 1, backgroundColor: '#E6F0FF' },
   screenDark: { backgroundColor: '#111827' },
   body: { flex: 1, flexDirection: 'row' },
-  main: { flex: 1, backgroundColor: '#F5F4F1' },
+  main: { flex: 1, backgroundColor: '#E6F0FF' },
   mainDark: { backgroundColor: '#111827' },
   mainWithHeader: { marginTop: 48 },
   contentWithHeader: {

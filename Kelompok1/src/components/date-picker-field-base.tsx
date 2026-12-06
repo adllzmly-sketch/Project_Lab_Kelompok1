@@ -147,7 +147,7 @@ export function formatDate(date: Date) {
 
 const styles = StyleSheet.create({
   container: { marginBottom: 14 },
-  label: { color: '#0B1B3F', fontSize: 12, fontWeight: '700', marginBottom: 6 },
+  label: { color: '#091747', fontSize: 12, fontWeight: '700', marginBottom: 6 },
   datePickerButton: {
     minHeight: 46,
     borderRadius: 10,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   dateText: {
-    color: '#0B1B3F',
+    color: '#091747',
     fontSize: 13,
     flex: 1,
   },

@@ -15,7 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useFinance } from '@/context/finance-context';
 
-const NAVY = '#0B1B3F';
+const NAVY = '#091747';
 const BLUE = '#E6E4DF';
 const RED = '#F70005';
 

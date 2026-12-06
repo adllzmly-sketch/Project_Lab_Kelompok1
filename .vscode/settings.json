@@ -1,0 +1,5 @@
+{
+    "catClapping.enabledCommands": [
+        "npx expo start"
+    ]
+}

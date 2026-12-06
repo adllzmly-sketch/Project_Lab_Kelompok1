@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-const navy = '#0B1B3F';
+const navy = '#091747';
 const blue = '#E6E4DF';
 
 export const featureStyles = StyleSheet.create({
@@ -11,7 +11,7 @@ export const featureStyles = StyleSheet.create({
   formActions: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 20 },
   list: { flex: 1 },
   filterRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  filterButton: { backgroundColor: '#2563EB', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9 },
+  filterButton: { backgroundColor: '#1746A2', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9 },
   filterButtonSelected: { backgroundColor: '#173575' },
   filterText: { color: '#FFFFFF', fontSize: 12, fontWeight: '600' },
   listEmpty: { color: '#7586ad', fontSize: 12, textAlign: 'center', marginTop: 20 },

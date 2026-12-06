@@ -91,7 +91,7 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
     <Text style={s.reportPeriodLabel}>Periode</Text>
     <Pressable accessibilityRole="button" accessibilityLabel="Pilih periode laporan dari kalender" onPress={() => { setPickerYear(year); setMonthPickerOpen(true); }} style={[s.reportPeriodButton, styles.periodButton]}>
       <Text style={s.reportPeriodValue}>{monthNames[month].replace(/^./, letter => letter.toLocaleUpperCase('id-ID'))} {year}</Text>
-      <Ionicons name="calendar-outline" size={16} color="#0B1B3F" />
+      <Ionicons name="calendar-outline" size={16} color="#091747" />
     </Pressable>
     <Modal visible={monthPickerOpen} transparent animationType="fade" onRequestClose={() => setMonthPickerOpen(false)}>
       <View style={s.monthModalOverlay}>
@@ -209,7 +209,7 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
 
         <View style={styles.userReportCard}>
           <View style={[styles.userReportIcon, { backgroundColor: '#F1F5F9' }]}>
-            <Ionicons name="wallet-outline" size={18} color="#0B1B3F" />
+            <Ionicons name="wallet-outline" size={18} color="#091747" />
           </View>
           <View style={styles.userReportInfo}>
             <Text style={styles.userReportLabel}>Saldo Akhir</Text>
@@ -223,29 +223,29 @@ export function FinanceReport({ role }: { role: 'admin' | 'user' }) {
 
 const styles = StyleSheet.create({
   periodButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  lightSummaryText: { color: '#0B1B3F' },
+  lightSummaryText: { color: '#091747' },
   adminReportTotals: { flexDirection: 'row', gap: 12, marginTop: 4, marginBottom: 12 },
   adminReportCard: { flex: 1, backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: '#EAE8E2', padding: 14, minHeight: 96 },
   adminReportIcon: { width: 32, height: 32, borderRadius: 8, backgroundColor: '#E7F4EF', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   adminReportLabel: { color: '#64748B', fontSize: 12 },
-  adminReportValue: { color: '#0B1B3F', fontSize: 15, fontWeight: '800', marginTop: 4 },
-  adminBalanceCard: { backgroundColor: '#0B1B3F', borderRadius: 14, padding: 18, marginBottom: 12 },
+  adminReportValue: { color: '#091747', fontSize: 15, fontWeight: '800', marginTop: 4 },
+  adminBalanceCard: { backgroundColor: '#091747', borderRadius: 14, padding: 18, marginBottom: 12 },
   adminBalanceLabel: { color: '#CBD5E1', fontSize: 12 },
   adminBalanceValue: { color: '#fff', fontSize: 24, fontWeight: '800', marginTop: 6 },
   adminChartCard: { backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: '#EAE8E2', padding: 16, marginBottom: 14 },
-  adminChartTitle: { color: '#0B1B3F', fontSize: 14, fontWeight: '700', marginBottom: 10 },
+  adminChartTitle: { color: '#091747', fontSize: 14, fontWeight: '700', marginBottom: 10 },
   adminLegend: { flexDirection: 'row', gap: 14, marginBottom: 8 },
   adminLegendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  adminLegendNavy: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#0B1B3F' },
+  adminLegendNavy: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#091747' },
   adminLegendGold: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#D5B05F' },
   adminLegendText: { color: '#64748B', fontSize: 11 },
   adminChartBars: { height: 116, flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'flex-end', paddingTop: 8 },
   adminChartMonth: { height: '100%', justifyContent: 'flex-end', alignItems: 'center', width: 80 },
   adminChartPair: { height: 92, flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
-  adminChartBarNavy: { width: 20, backgroundColor: '#0B1B3F', borderTopLeftRadius: 6, borderTopRightRadius: 6 },
+  adminChartBarNavy: { width: 20, backgroundColor: '#091747', borderTopLeftRadius: 6, borderTopRightRadius: 6 },
   adminChartBarGold: { width: 20, backgroundColor: '#D5B05F', borderTopLeftRadius: 6, borderTopRightRadius: 6 },
   adminChartMonthLabel: { color: '#64748B', fontSize: 11, marginTop: 6 },
-  adminExportButton: { height: 46, borderRadius: 12, backgroundColor: '#0B1B3F', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 },
+  adminExportButton: { height: 46, borderRadius: 12, backgroundColor: '#091747', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 },
   adminExportText: { color: '#fff', fontSize: 14, fontWeight: '700' },
   yearRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   finalSummary: {},
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   userReportValue: {
-    color: '#0B1B3F',
+    color: '#091747',
     fontSize: 16,
     fontWeight: '800',
     marginTop: 3,
@@ -286,15 +286,15 @@ const styles = StyleSheet.create({
 /** History table styles */
 const hs = StyleSheet.create({
   historySection: { marginTop: 20, marginBottom: 16 },
-  historyTitle: { color: '#0B1B3F', fontSize: 16, fontWeight: '800', marginBottom: 12 },
-  tabRow: { flexDirection: 'row', gap: 0, marginBottom: 14, borderRadius: 10, overflow: 'hidden', borderWidth: 1, borderColor: '#0B1B3F' },
+  historyTitle: { color: '#091747', fontSize: 16, fontWeight: '800', marginBottom: 12 },
+  tabRow: { flexDirection: 'row', gap: 0, marginBottom: 14, borderRadius: 10, overflow: 'hidden', borderWidth: 1, borderColor: '#091747' },
   tab: { flex: 1, paddingVertical: 10, alignItems: 'center', backgroundColor: '#fff' },
-  tabActive: { backgroundColor: '#0B1B3F' },
-  tabText: { color: '#0B1B3F', fontSize: 12, fontWeight: '600' },
+  tabActive: { backgroundColor: '#091747' },
+  tabText: { color: '#091747', fontSize: 12, fontWeight: '600' },
   tabTextActive: { color: '#fff' },
   historyRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 4, gap: 10 },
   historyInfo: { flex: 1 },
-  historySource: { color: '#0B1B3F', fontSize: 13, fontWeight: '700' },
+  historySource: { color: '#091747', fontSize: 13, fontWeight: '700' },
   historyDate: { color: '#64748B', fontSize: 11, marginTop: 2 },
   historyDesc: { color: '#94A3B8', fontSize: 11, marginTop: 2 },
   historyAmount: { fontSize: 13, fontWeight: '700' },
