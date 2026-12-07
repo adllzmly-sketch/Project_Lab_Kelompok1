@@ -1,5 +1,7 @@
 
 import { Platform } from 'react-native';
+import { File as ExpoFile } from 'expo-file-system';
+import { fetch as expoFetch } from 'expo/fetch';
 
 const AI_API_BASE_URL = (
   Platform.OS === 'web'
@@ -255,17 +257,21 @@ if (Platform.OS === 'web') {
 
 } else {
   const fileDetails = getFileDetails(evidence);
+  const nativeFile = new ExpoFile(evidence.uri);
 
-  const fileObject = {
-    uri: evidence.uri,
-    name: fileDetails.name,
-    type: fileDetails.type,
-  };
+  if (!nativeFile.exists) {
+    throw new Error(
+      'File bukti transaksi tidak ditemukan atau tidak dapat diakses di perangkat.'
+    );
+  }
 
-  formData.append(
-    'file',
-    fileObject as unknown as Blob,
-  );
+  console.log('[EXPO NATIVE UPLOAD DEBUG]', {
+    fileName: fileDetails.name,
+    mimeType: nativeFile.type,
+    fileSize: nativeFile.size,
+  });
+
+  formData.append('file', nativeFile, fileDetails.name);
 }
 
 
@@ -277,7 +283,7 @@ if (Platform.OS === 'web') {
   }, 25000);
 
   try {
-    const response = await fetch(
+    const response = await expoFetch(
       `${AI_API_BASE_URL}/api/v1/transactions/analyze`,
       {
         method: 'POST',
