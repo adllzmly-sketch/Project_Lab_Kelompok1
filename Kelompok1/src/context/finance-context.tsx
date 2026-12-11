@@ -1,6 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 export type Transaction = {
   id: string;
@@ -52,6 +53,36 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     const loadData = async () => {
+      if (isSupabaseConfigured) {
+        try {
+          const [txRes, accRes, statusRes] = await Promise.all([
+            supabase.from('transactions').select('id, date, type, description, amount, source, category, note, proof').order('id', { ascending: false }),
+            supabase.from('accounts').select('role, username, password, name, email, photo'),
+            supabase.from('anomaly_statuses').select('transaction_id, status'),
+          ]);
+          if (!txRes.error && !accRes.error && !statusRes.error && active) {
+            if (txRes.data) setTransactions(txRes.data as Transaction[]);
+            if (accRes.data) {
+              setAccounts((current) => {
+                const next = { ...current };
+                for (const row of accRes.data as AccountRow[]) next[row.role] = { username: row.username, password: row.password, name: row.name, email: row.email, photo: row.photo };
+                return next;
+              });
+            }
+            if (statusRes.data) {
+              const statuses: Record<string, AnomalyStatus> = {};
+              for (const row of statusRes.data as { transaction_id: string; status: string }[]) {
+                if (anomalyStatusValues.includes(row.status as AnomalyStatus)) statuses[row.transaction_id] = row.status as AnomalyStatus;
+              }
+              setAnomalyStatuses(statuses);
+            }
+            setReady(true);
+            return;
+          }
+        } catch (err) {
+          console.warn('Supabase tidak terjangkau, fallback ke SQLite:', err);
+        }
+      }
       const [savedTransactions, savedAccounts, savedStatuses] = await Promise.all([
         db.getAllAsync<Transaction>('SELECT id, date, type, description, amount, source, category, note, proof FROM transactions ORDER BY rowid DESC'),
         db.getAllAsync<AccountRow>('SELECT role, username, password, name, email, photo FROM accounts'),
@@ -86,6 +117,12 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
       'INSERT INTO transactions (id, date, type, description, amount, source, category, note, proof) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
       id, transaction.date, transaction.type, transaction.description, transaction.amount, transaction.source, category, transaction.note, transaction.proof,
     ).catch((error) => console.error('Gagal menyimpan transaksi ke SQLite:', error));
+    if (isSupabaseConfigured) {
+      void supabase.from('transactions').insert({
+        id, date: transaction.date, type: transaction.type, description: transaction.description,
+        amount: transaction.amount, source: transaction.source, category, note: transaction.note, proof: transaction.proof,
+      }).then(({ error }) => { if (error) console.error('Gagal menyimpan transaksi ke Supabase:', error.message); });
+    }
   }, [db]);
 
   const deleteTransaction = useCallback((id: string) => {
@@ -100,12 +137,19 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     });
     void db.runAsync('DELETE FROM anomaly_statuses WHERE transaction_id = ?', id)
       .catch((error) => console.error('Gagal menghapus status anomali dari SQLite:', error));
+    if (isSupabaseConfigured) {
+      void supabase.from('transactions').delete().eq('id', id).then(({ error }) => { if (error) console.error('Gagal menghapus transaksi dari Supabase:', error.message); });
+      void supabase.from('anomaly_statuses').delete().eq('transaction_id', id).then(({ error }) => { if (error) console.error('Gagal menghapus status anomali dari Supabase:', error.message); });
+    }
   }, [db]);
 
   const setAnomalyStatus = useCallback((transactionId: string, status: AnomalyStatus) => {
     setAnomalyStatuses((current) => ({ ...current, [transactionId]: status }));
     void db.runAsync('INSERT OR REPLACE INTO anomaly_statuses (transaction_id, status) VALUES (?, ?)', transactionId, status)
       .catch((error) => console.error('Gagal menyimpan status anomali ke SQLite:', error));
+    if (isSupabaseConfigured) {
+      void supabase.from('anomaly_statuses').upsert({ transaction_id: transactionId, status }).then(({ error }) => { if (error) console.error('Gagal menyimpan status anomali ke Supabase:', error.message); });
+    }
   }, [db]);
 
   const value = useMemo<FinanceContextValue>(() => ({
@@ -123,22 +167,26 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     updateProfile: (role, name, email) => {
       setAccounts((current) => ({ ...current, [role]: { ...current[role], name, email } }));
       void db.runAsync('UPDATE accounts SET name = ?, email = ? WHERE role = ?', name, email, role).catch((error) => console.error('Gagal menyimpan profil ke SQLite:', error));
+      if (isSupabaseConfigured) void supabase.from('accounts').update({ name, email }).eq('role', role);
     },
     updateProfilePhoto: (role, photo) => {
       setAccounts((current) => ({ ...current, [role]: { ...current[role], photo } }));
       void db.runAsync('UPDATE accounts SET photo = ? WHERE role = ?', photo, role).catch((error) => console.error('Gagal menyimpan foto profil ke SQLite:', error));
+      if (isSupabaseConfigured) void supabase.from('accounts').update({ photo }).eq('role', role);
     },
     updateUsername: (role, username) => {
       const normalized = username.trim();
       if (!normalized || (Object.keys(accounts) as Role[]).some((key) => key !== role && accounts[key].username.toLowerCase() === normalized.toLowerCase())) return false;
       setAccounts((current) => ({ ...current, [role]: { ...current[role], username: normalized } }));
       void db.runAsync('UPDATE accounts SET username = ? WHERE role = ?', normalized, role).catch((error) => console.error('Gagal menyimpan username ke SQLite:', error));
+      if (isSupabaseConfigured) void supabase.from('accounts').update({ username: normalized }).eq('role', role);
       return true;
     },
     updatePassword: (role, currentPassword, newPassword) => {
       if (accounts[role].password !== currentPassword || !newPassword) return false;
       setAccounts((current) => ({ ...current, [role]: { ...current[role], password: newPassword } }));
       void db.runAsync('UPDATE accounts SET password = ? WHERE role = ?', newPassword, role).catch((error) => console.error('Gagal menyimpan password ke SQLite:', error));
+      if (isSupabaseConfigured) void supabase.from('accounts').update({ password: newPassword }).eq('role', role);
       return true;
     },
   }), [transactions, accounts, anomalyStatuses, addTransaction, deleteTransaction, setAnomalyStatus, db]);
