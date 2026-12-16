@@ -1,4 +1,4 @@
-import React, { ComponentProps, ReactNode, useEffect, useState } from 'react';
+import React, { ComponentProps, ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, Image, TextInput, Alert, useWindowDimensions, ScrollView, Modal, Switch } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -31,11 +31,8 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
   const username = googleUser ? 'Akun Google' : account.username;
   const email = googleUser?.email || account.email;
   const profileImage = googleUser?.photoURL || account.photo || null;
-  const [profileImageError, setProfileImageError] = useState(false);
-
-  useEffect(() => {
-    setProfileImageError(false);
-  }, [profileImage]);
+  const [failedImageUri, setFailedImageUri] = useState<string | null>(null);
+  const profileImageError = Boolean(profileImage && failedImageUri === profileImage);
 
   const roleName = admin ? 'Administrator' : 'User / Anggota';
   const [open, setOpen] = useState<Section | null>(null);
@@ -129,7 +126,7 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
                     height: '100%',
                     borderRadius: 48,
                   }}
-                  onError={() => setProfileImageError(true)}
+                  onError={() => setFailedImageUri(profileImage)}
                 />
               ) : (
                 <Ionicons name="person" size={44} color={navy} />

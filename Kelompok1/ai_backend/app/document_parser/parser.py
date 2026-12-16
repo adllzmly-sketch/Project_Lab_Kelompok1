@@ -47,7 +47,7 @@ def parse_pdf(file_bytes):
         if len(text) < 30:
 
             pixmap = page.get_pixmap(
-                matrix=fitz.Matrix(2, 2),
+                matrix=pymupdf.Matrix(2, 2),
                 alpha=False
             )
 

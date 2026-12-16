@@ -6,16 +6,28 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://recommendation-moment-ultimate-pickup.trycloudflare.com",
+        "EXPO_PUBLIC_AI_API_URL_WEB": "https://recommendation-moment-ultimate-pickup.trycloudflare.com"
+      }
     },
     "preview": {
       "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://recommendation-moment-ultimate-pickup.trycloudflare.com",
+        "EXPO_PUBLIC_AI_API_URL_WEB": "https://recommendation-moment-ultimate-pickup.trycloudflare.com"
+      },
       "android": {
         "buildType": "apk"
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://recommendation-moment-ultimate-pickup.trycloudflare.com",
+        "EXPO_PUBLIC_AI_API_URL_WEB": "https://recommendation-moment-ultimate-pickup.trycloudflare.com"
+      }
     }
   },
   "submit": {

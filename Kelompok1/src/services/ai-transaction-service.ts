@@ -226,9 +226,6 @@ export async function requestTransactionAnalysis(
     JSON.stringify(input.history),
   );
 
-  const fileDetails = getFileDetails(evidence);
-
-
 if (Platform.OS === 'web') {
   const fileResponse = await fetch(evidence.uri);
 
@@ -265,13 +262,23 @@ if (Platform.OS === 'web') {
     );
   }
 
+  // ExpoFile.name bersifat read-only dari URI; bungkus jika URI tidak punya ekstensi gambar valid.
+  const hasAllowedExtension = /\.(jpg|jpeg|png|webp)$/i.test(nativeFile.name);
+  const uploadPart = hasAllowedExtension
+    ? nativeFile
+    : ({
+        name: fileDetails.name,
+        type: fileDetails.type,
+        bytes: () => nativeFile.bytes(),
+      } as unknown as Blob);
+
   console.log('[EXPO NATIVE UPLOAD DEBUG]', {
-    fileName: fileDetails.name,
-    mimeType: nativeFile.type,
+    fileName: hasAllowedExtension ? nativeFile.name : fileDetails.name,
+    mimeType: nativeFile.type || fileDetails.type,
     fileSize: nativeFile.size,
   });
 
-  formData.append('file', nativeFile, fileDetails.name);
+  formData.append('file', uploadPart, fileDetails.name);
 }
 
 
@@ -280,7 +287,7 @@ if (Platform.OS === 'web') {
 
   const timeout = setTimeout(() => {
     controller.abort();
-  }, 25000);
+  }, 60000);
 
   try {
     const response = await expoFetch(
@@ -292,7 +299,18 @@ if (Platform.OS === 'web') {
       },
     );
 
-    const payload = await response.json();
+    const rawBody = await response.text();
+    let payload: any = null;
+
+    if (rawBody) {
+      try {
+        payload = JSON.parse(rawBody);
+      } catch {
+        throw new Error(
+          `Respons backend tidak valid (HTTP ${response.status}).`,
+        );
+      }
+    }
 
     if (!response.ok) {
       throw new Error(

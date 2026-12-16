@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+debug_ocr/
+debug_ocr.py
+test_*.py
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+dataset/iuran_reference_*.csv

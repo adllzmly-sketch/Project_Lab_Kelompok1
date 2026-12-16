@@ -70,34 +70,33 @@ def health_check():
     }
 
 
-# =====================================
-# DOCUMENT EXTRACTION
-# =====================================
+CONTENT_TYPE_EXTENSIONS = {
+    "image/jpeg": ".jpg",
+    "image/jpg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+    "application/pdf": ".pdf",
+}
 
-@app.post("/api/v1/documents/extract")
-async def document_extraction(
-    file: UploadFile = File(...)
-):
 
-    extension = Path(
-        file.filename or ""
-    ).suffix.lower()
+async def read_validated_upload(file: UploadFile):
+    raw_name = file.filename or "upload"
+    extension = Path(raw_name).suffix.lower()
+
+    if not extension and file.content_type:
+        mime_type = file.content_type.split(";")[0].strip().lower()
+        extension = CONTENT_TYPE_EXTENSIONS.get(mime_type, "")
+        if extension:
+            raw_name = f"{Path(raw_name).stem or 'upload'}{extension}"
+
     print("\n========== TRANSACTION UPLOAD DEBUG ==========")
-    print("Filename       :", repr(file.filename))
+    print("Filename       :", repr(raw_name))
     print("Content Type   :", repr(file.content_type))
     print("Extension      :", repr(extension))
     print("Allowed        :", ALLOWED_EXTENSIONS)
     print("==============================================\n")
-    print(
-    "[UPLOAD DEBUG]",
-    f"filename={file.filename!r}",
-    f"content_type={file.content_type!r}",
-    f"extension={extension!r}",
-    f"allowed_extensions={ALLOWED_EXTENSIONS!r}"
-)
 
     if extension not in ALLOWED_EXTENSIONS:
-
         raise HTTPException(
             status_code=400,
             detail="Format dokumen tidak didukung."
@@ -108,23 +107,34 @@ async def document_extraction(
     )
 
     if len(file_bytes) > MAX_UPLOAD_BYTES:
-
         raise HTTPException(
             status_code=413,
             detail="Ukuran file melebihi batas 15 MB."
         )
 
     if not file_bytes:
-
         raise HTTPException(
             status_code=400,
             detail="File kosong."
         )
 
+    return raw_name, file_bytes
+
+
+# =====================================
+# DOCUMENT EXTRACTION
+# =====================================
+
+@app.post("/api/v1/documents/extract")
+async def document_extraction(
+    file: UploadFile = File(...)
+):
+    filename, file_bytes = await read_validated_upload(file)
+
     try:
 
         result = extract_document(
-            file.filename,
+            filename,
             file_bytes
         )
 
@@ -138,7 +148,7 @@ async def document_extraction(
 
         return {
             "success": True,
-            "filename": file.filename,
+            "filename": filename,
             "document": result,
             "extracted_fields": fields
         }
@@ -162,33 +172,7 @@ async def transaction_analysis(
     history_json: str = Form("[]"),
     file: UploadFile = File(...)
 ):
-    extension = Path(
-        file.filename or ""
-    ).suffix.lower()
-
-    # Debug informasi file yang diterima
-    print("\n========== TRANSACTION UPLOAD DEBUG ==========")
-    print("Filename       :", repr(file.filename))
-    print("Content Type   :", repr(file.content_type))
-    print("Extension      :", repr(extension))
-    print("Allowed        :", ALLOWED_EXTENSIONS)
-    print("==============================================\n")
-
-    if extension not in ALLOWED_EXTENSIONS:
-        raise HTTPException(
-            status_code=400,
-            detail="Format file tidak didukung."
-        )
-
-    file_bytes = await file.read(
-        MAX_UPLOAD_BYTES + 1
-    )
-
-    if len(file_bytes) > MAX_UPLOAD_BYTES:
-        raise HTTPException(
-            status_code=413,
-            detail="Ukuran file melebihi batas 15 MB."
-        )
+    filename, file_bytes = await read_validated_upload(file)
 
     try:
         transaction = (
@@ -224,7 +208,7 @@ async def transaction_analysis(
 
     try:
         document_result = extract_document(
-            file.filename,
+            filename,
             file_bytes
         )
 

@@ -182,3 +182,18 @@ JSON:
   dengan aplikasi React Native Expo.
 - CORS wildcard hanya digunakan untuk
   pengembangan lokal.
+
+## 9. Deploy dengan Docker (Agar Jalan 24/7)
+
+Agar fitur AI tetap berjalan saat laptop dimatikan, deploy direktori `ai_backend/` menggunakan `Dockerfile` ke layanan cloud always-on (Railway, Render, Fly.io, atau VPS):
+
+1. Build dan jalankan image Docker:
+
+    docker build -t kasormawa-ai-backend .
+    docker run -p 8000:8000 kasormawa-ai-backend
+
+2. Pastikan endpoint publik mengembalikan `200 OK`:
+
+    GET https://<domain-server-anda>/health
+
+3. Perbarui `EXPO_PUBLIC_AI_API_URL_NATIVE` dan `EXPO_PUBLIC_AI_API_URL_WEB` di `Kelompok1/eas.json` dengan URL HTTPS permanen tersebut sebelum melakukan `eas build`.

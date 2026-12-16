@@ -8,6 +8,7 @@ import re
 from PIL import Image, ImageOps
 
 from app.config import TESSERACT_CMD, OCR_LANG
+from app.detection.rules import extract_fields
 
 
 pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
@@ -118,7 +119,7 @@ def prepare_candidates(image):
     # Koreksi perspektif
     gray = correct_perspective(image)
 
-    # Upscaling
+    # Upscaling / pembatasan resolusi maksimum agar foto kamera besar tidak lambat
     if gray.shape[1] < 1400:
 
         scale = 1400 / gray.shape[1]
@@ -129,6 +130,18 @@ def prepare_candidates(image):
             fx=scale,
             fy=scale,
             interpolation=cv2.INTER_CUBIC
+        )
+
+    elif gray.shape[1] > 2000:
+
+        scale = 2000 / gray.shape[1]
+
+        gray = cv2.resize(
+            gray,
+            None,
+            fx=scale,
+            fy=scale,
+            interpolation=cv2.INTER_AREA
         )
 
     # Mengurangi noise
@@ -328,19 +341,46 @@ def extract_text_from_image(image):
 
     candidates = prepare_candidates(gray)
 
+    search_order = [
+        ("enhanced", 6),
+        ("enhanced", 4),
+        ("adaptive", 4),
+        ("adaptive", 6),
+        ("sharpened", 6),
+        ("sharpened", 4),
+        ("otsu", 6),
+        ("otsu", 4),
+    ]
+
     results = []
 
-    for name, candidate in candidates.items():
+    for name, psm in search_order:
 
-        for psm in [6, 4]:
+        candidate = candidates[name]
 
-            result = recognize_candidate(
-                candidate,
-                name,
-                psm
-            )
+        result = recognize_candidate(
+            candidate,
+            name,
+            psm
+        )
 
-            results.append(result)
+        results.append(result)
+
+        fields = extract_fields(result["text"])
+        confidence = result["confidence"] or 0
+
+        # Berhenti lebih awal jika nominal dan tanggal sudah terbaca jelas
+        if (
+            fields["amount"] is not None
+            and fields["date"] is not None
+            and confidence >= 72
+        ):
+            return {
+                "text": result["text"],
+                "confidence": result["confidence"],
+                "preprocessing": result["variant"],
+                "psm": result["psm"]
+            }
 
     if not results:
         raise RuntimeError("OCR tidak menghasilkan kandidat.")
