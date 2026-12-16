@@ -1,0 +1,34 @@
+# Skrip Video Demo — KasOrmawa
+
+- **Versi Aplikasi:** 1.0.0
+- **Build ID EAS:** 86cd4e68-f919-489a-a7ac-cfcc15129d13
+- **Tanggal Build APK:** 17 Desember 2026
+- **Kelompok:** Kelas V Informatika C — Kelompok 1
+- **Anggota:**
+  1. Adel Zamalya (2488010059)
+  2. Mochamad Fariz Rahman Pratama (2488010083)
+  3. Kamalul Iman (2488010054)
+  4. Tiara Salsabila (2488010045)
+  5. Luthfi Baihaqi (2488010036)
+- **Durasi Target:** 5–10 menit (estimasi skrip di bawah ±7 menit 30 detik)
+- **Perangkat Rekam:** BlueStacks Desktop 16.0.3.1018 Android 16 (Beta)
+- **Perekam Layar:** Perekam bawaan BlueStacks
+
+---
+
+## Adegan
+
+| No | Waktu | Adegan | Narasi (yang diucapkan) & Aksi Layar |
+| :- | :---- | :----- | :----------------------------------- |
+| 1 | 0:00–0:35 | **Pembuka** | *"Halo, perkenalkan kami dari Kelompok 1 Kelas V Informatika C. Ini adalah **KasOrmawa** versi 1.0.0, aplikasi mobile untuk pencatatan, pemantauan, dan transparansi keuangan kas organisasi mahasiswa. Video ini mendemokan seluruh alur fitur pada APK rilis terbaru sesuai urutan User Guide, dimulai dari fitur Masuk (Login), peran User atau Anggota, hingga peran Admin atau Bendahara."* [Tampilkan ikon dan layar awal aplikasi **KasOrmawa** di perangkat.] |
+| 2 | 0:35–1:15 | **4.1 Masuk (Login) sebagai User** | *"Pertama, pada layar Masuk dengan judul KasOrmawa, pengguna dapat masuk menggunakan NIM dan Kata Sandi—lengkap dengan ikon mata untuk melihat sandi—atau khusus User (Anggota) dapat memilih tombol **Masuk dengan Google** melalui autentikasi Firebase."* [Ketuk kolom **NIM** dan **Kata Sandi**, tunjukkan ikon mata sebentar tanpa membocorkan sandi, lalu ketuk **Masuk** atau **Masuk dengan Google** hingga masuk ke layar **Dashboard** User.] |
+| 3 | 1:15–1:50 | **4.2.1 Dashboard (User)** | *"Setelah berhasil masuk sebagai User (Anggota), tampil halaman **Dashboard**. Di bagian atas terdapat kartu ringkasan **Saldo Kas**, **Total Pemasukan**, dan **Total Pengeluaran**, diikuti daftar transaksi terbaru di bagian bawah. Layar juga mendukung tarik ke bawah atau pull-to-refresh untuk memuat ulang data."* [Tarik layar ke bawah untuk menunjukkan refresh, lalu ketuk ikon menu samping ☰ di pojok kiri atas.] |
+| 4 | 1:50–2:25 | **4.2.2 Riwayat Transaksi (User)** | *"Pada menu samping User terdapat 4 menu utama. Saya pilih **Riwayat Transaksi**. Di sini anggota dapat memantau seluruh transaksi secara read-only dan menyaringnya lewat tombol filter **Semua**, **Pemasukan**, dan **Pengeluaran**. Jika salah satu item diketuk, rincian transaksi beserta bukti lampirannya akan tampil."* [Ketuk filter **Pemasukan**, **Pengeluaran**, kembali ke **Semua**, lalu ketuk salah satu transaksi untuk melihat detail dan kembali.] |
+| 5 | 2:25–3:05 | **4.2.3 Laporan Keuangan & Unduh PDF (User)** | *"Selanjutnya saya buka menu **Laporan Keuangan**. Anggota dapat mengetuk kolom **Periode** berikon kalender untuk memilih bulan dan tahun, lalu melihat kartu **Total Pemasukan**, **Total Pengeluaran**, **Saldo Akhir**, serta grafik perbandingannya. Khusus peran User, tersedia tombol **Unduh PDF** di bagian atas untuk mengekspor dan membagikan laporan keuangan periode terpilih."* [Ketuk kolom **Periode**, pilih periode yang memiliki data, lalu ketuk tombol **Unduh PDF**.] |
+| 6 | 3:05–3:45 | **4.2.4 Profil, Mode Tampilan & Keluar Akun (User)** | *"Terakhir pada peran User, saya buka menu **Profil**. Di layar **Profile** terdapat **Informasi Akun**, menu **Tentang Aplikasi** versi 1.0.0, serta sakelar tema **Mode Gelap** dan **Mode Terang** khusus anggota. Sekarang saya geser sakelar untuk mengaktifkan Mode Gelap, lalu ketuk **Logout** dan pilih **Keluar** pada modal **Konfirmasi Keluar** untuk berganti ke akun Admin."* [Geser sakelar **Mode Gelap**, kembalikan atau biarkan terlihat perubahannya, ketuk **Logout** → ketuk **Keluar**.] |
+| 7 | 3:45–4:15 | **Masuk & 4.3.1 Dashboard (Admin)** | *"Sekarang saya masuk sebagai **Admin (Bendahara)** menggunakan NIM dan Kata Sandi."* [Isi NIM & Kata Sandi Admin, ketuk **Masuk**.] *"Di **Dashboard** Admin, bendahara melihat ringkasan saldo kas dan transaksi terbaru, serta memiliki akses penuh ke 7 menu pada navigasi samping ☰."* [Buka menu ☰ untuk memperlihatkan 7 menu Admin.] |
+| 8 | 4:15–5:00 | **4.3.2 Pemasukan (Admin)** | *"Saya pilih menu **Pemasukan** untuk membuka formulir **Catat Pemasukan**. Pencatatan mewajibkan nominal lebih dari nol dan lampiran bukti transaksi. Saya isi **Sumber Pemasukan**, **Nominal**, **Tanggal Pemasukan Dana**, **Keterangan**, lalu ketuk **Upload file** pada bagian **Bukti** untuk memilih gambar dari galeri, dan ketuk **Simpan**."* [Isi seluruh kolom, unggah gambar bukti, lalu ketuk **Simpan**.] |
+| 9 | 5:00–5:40 | **4.3.3 Pengeluaran (Admin)** | *"Berikutnya menu **Pengeluaran** pada layar **Catat Pengeluaran**. Alurnya serupa: saya isi **Jenis Pengeluaran**, **Nominal**, **Tanggal Pengeluaran Dana**, **Keterangan**, melampirkan foto **Bukti** melalui **Upload file**, lalu ketuk **Simpan** untuk menyimpan transaksi pengeluaran."* [Isi formulir pengeluaran, unggah bukti, lalu ketuk **Simpan**.] |
+| 10 | 5:40–6:15 | **4.3.4 Kelola Transaksi & 4.3.5 Laporan Keuangan (Admin)** | *"Pada menu **Kelola Transaksi**, Admin dapat memfilter transaksi (**Semua**, **Pemasukan**, **Pengeluaran**), berpindah halaman melalui pagination jika data lebih dari 8 item, melihat detail bukti, maupun menghapus transaksi dengan ikon hapus. Sedangkan pada **Laporan Keuangan** Admin, bendahara dapat memilih **Periode** bulan dan tahun untuk memeriksa rekapitulasi saldo dan grafik keuangan."* [Tunjukkan **Kelola Transaksi**, klik filter, lalu buka **Laporan Keuangan** dan pilih **Periode**.] |
+| 11 | 6:15–7:05 | **4.3.6 Deteksi Anomali — Fitur AI (Admin)** | *"Sekarang kita masuk ke fitur unggulan **Deteksi Anomali**. Fitur ini memeriksa kewajaran transaksi menggunakan layanan backend FastAPI yang menggabungkan OCR bukti transaksi, pengecekan aturan duplikasi, serta model machine learning **Isolation Forest**. Di layar terlihat kartu **Total Transaksi**, **Anomali Terdeteksi**, ringkasan **Perlu ditinjau** dan **Analisis gagal**, serta **Daftar Transaksi yang Perlu Diperiksa** beserta tombol **Ubah Status** pada **Validasi Bendahara**."* [Tunjukkan kartu ringkasan dan daftar pemeriksaan pada layar **Deteksi Anomali**.] |
+| 12 | 7:05–7:35 | **4.3.7 Profil & Penutup** | *"Terakhir, pada menu **Profil** Admin terdapat **Informasi Akun**, **Tentang Aplikasi**, dan tombol **Logout**."* [Ketuk **Logout** → **Keluar**.] *"Demikian demo lengkap **KasOrmawa** versi 1.0.0. Sebagai catatan evaluasi jujur, penyimpanan transaksi saat ini masih menggunakan basis data lokal SQLite per perangkat sehingga belum tersinkronisasi real-time antarperangkat, dan model Isolation Forest pada fitur Deteksi Anomali masih dilatih menggunakan dataset sintetis. Terima kasih."* |
