@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.kasormawa.mlkitocr'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.kasormawamlkitocr"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // Model Latin dibundel langsung di APK agar OCR berjalan 100% offline sejak instalasi pertama.
+  implementation "com.google.mlkit:text-recognition:16.0.1"
+}

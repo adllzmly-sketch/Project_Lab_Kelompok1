@@ -1,7 +1,9 @@
 import { Alert, Image, Platform, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { featureStyles as s } from '../../assets/styles/finance-features';
+import { detectProofKind } from '../services/ai/shared';
 
 type StoredDocument = {
   kind: 'document';
@@ -87,19 +89,74 @@ export function EvidencePicker({ value, onChange, error }: { value: string; onCh
     }
   };
 
-  const evidence = readEvidence(value);
+  const pickDocument = async () => {
+    const result = await DocumentPicker.getDocumentAsync({
+      type: [
+        'image/*',
+        'application/pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.ms-excel.sheet.macroEnabled.12',
+      ],
+      copyToCacheDirectory: true,
+      multiple: false,
+    });
 
-  const handleUploadPress = () => {
-    if (Platform.OS === 'web') {
-      void pickImage();
+    if (result.canceled || !result.assets[0]) {
       return;
     }
 
-    Alert.alert('Upload Bukti', 'Pilih sumber gambar bukti transaksi', [
-      { text: 'Batal', style: 'cancel' },
-      { text: 'Ambil Foto', onPress: () => void takePhoto() },
-      { text: 'Pilih Foto', onPress: () => void pickImage() },
-    ]);
+    const asset = result.assets[0];
+    const kind = detectProofKind({
+      uri: asset.uri,
+      name: asset.name,
+      mimeType: asset.mimeType,
+    });
+
+    if (!kind) {
+      Alert.alert(
+        'Format belum didukung',
+        'Pilih bukti transaksi berformat JPG, PNG, WEBP, PDF, DOCX, XLSX, atau XLSM.',
+      );
+      return;
+    }
+
+    const payload: StoredDocument = {
+      kind: 'document',
+      uri: asset.uri,
+      name: asset.name,
+      mimeType: asset.mimeType,
+    };
+
+    onChange(JSON.stringify(payload));
+  };
+
+  const evidence = readEvidence(value);
+  const isImageEvidence =
+    evidence !== null &&
+    (!evidence.isDocument ||
+      detectProofKind({
+        uri: evidence.uri,
+        name: evidence.name,
+        mimeType: evidence.mimeType,
+      }) === 'image');
+
+  const handleUploadPress = () => {
+    if (Platform.OS === 'web') {
+      void pickDocument();
+      return;
+    }
+
+    Alert.alert(
+      'Upload Bukti',
+      'Pilih sumber bukti transaksi (foto atau dokumen PDF/DOCX/XLSX)',
+      [
+        { text: 'Ambil Foto', onPress: () => void takePhoto() },
+        { text: 'Pilih Foto', onPress: () => void pickImage() },
+        { text: 'Pilih Dokumen', onPress: () => void pickDocument() },
+      ],
+      { cancelable: true },
+    );
   };
 
   return (
@@ -141,11 +198,22 @@ export function EvidencePicker({ value, onChange, error }: { value: string; onCh
 
       {evidence ? (
         <View style={s.evidencePreviewRow}>
-          <Image source={{ uri: evidence.uri }} resizeMode="cover" style={s.evidencePreviewImage} />
+          {isImageEvidence ? (
+            <Image source={{ uri: evidence.uri }} resizeMode="cover" style={s.evidencePreviewImage} />
+          ) : (
+            <View style={s.evidenceFileTile}>
+              <Ionicons name="document-text-outline" size={24} color="#142F70" />
+              <Text style={s.evidenceFileTileText}>
+                {(evidence.name?.split('.').pop() || 'DOC').toUpperCase()}
+              </Text>
+            </View>
+          )}
 
           <View style={s.evidenceInfo}>
             <Text numberOfLines={2} style={s.evidenceName}>
-              Foto bukti siap disimpan
+              {isImageEvidence
+                ? 'Foto bukti siap disimpan'
+                : evidence.name || 'Dokumen bukti siap disimpan'}
             </Text>
 
             <Pressable onPress={() => onChange('')}>

@@ -1,0 +1,97 @@
+{
+  "model_name": "KasOrmawa Isolation Forest (TFLite Equivalent)",
+  "algorithm": "IsolationForest (exact 1D leaf-interval tensor representation) + StandardScaler",
+  "applicable_transaction_type": "expense",
+  "n_estimators": 500,
+  "contamination": 0.05,
+  "max_samples": 256,
+  "total_leaves": 12237,
+  "feature_order": [
+    "log_amount"
+  ],
+  "preprocessing": {
+    "log_transform": "ln(1 + amount) / np.log1p(amount)",
+    "scaler_in_tflite": true,
+    "scaler_mean": 11.603356137430277,
+    "scaler_scale": 1.1621346890858366
+  },
+  "decision_threshold": 0.0,
+  "prediction_rule": "decision_score < 0.0 -> anomaly (-1), else normal (1)",
+  "offset": -0.6210084726634174,
+  "tensors": {
+    "input": {
+      "name": "serving_default_log_amount:0",
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "float32"
+    },
+    "output": {
+      "name": "PartitionedCall:0",
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "float32"
+    }
+  },
+  "verification": {
+    "train_rows": 272,
+    "test_rows": 70,
+    "max_score_diff_train": 6.644756623819248e-07,
+    "max_score_diff_test": 6.644756623819248e-07,
+    "prediction_match_train": true,
+    "prediction_match_test": true,
+    "synthetic_test_accuracy": 0.8857142857142857,
+    "synthetic_test_confusion_matrix_normal_anomaly": [
+      [
+        52,
+        3
+      ],
+      [
+        5,
+        10
+      ]
+    ],
+    "probe_cases": [
+      {
+        "amount": 500,
+        "log_amount": 6.2166061010848646,
+        "sklearn_score": 0.0,
+        "tflite_score": 5.960464477539063e-08,
+        "abs_diff": 5.960464477539063e-08,
+        "sklearn_pred": 1,
+        "tflite_pred": 1
+      },
+      {
+        "amount": 73500,
+        "log_amount": 11.205054290550551,
+        "sklearn_score": 0.1568912637780454,
+        "tflite_score": 0.1568911075592041,
+        "abs_diff": 1.5621884130734287e-07,
+        "sklearn_pred": 1,
+        "tflite_pred": 1
+      },
+      {
+        "amount": 300000,
+        "log_amount": 12.611541086966115,
+        "sklearn_score": 0.12304925033950653,
+        "tflite_score": 0.12304922938346863,
+        "abs_diff": 2.0956037904973357e-08,
+        "sklearn_pred": 1,
+        "tflite_pred": 1
+      },
+      {
+        "amount": 4500000,
+        "log_amount": 15.319588176962746,
+        "sklearn_score": -0.049284679644877816,
+        "tflite_score": -0.04928475618362427,
+        "abs_diff": 7.653874645185965e-08,
+        "sklearn_pred": -1,
+        "tflite_pred": -1
+      }
+    ]
+  },
+  "limitations": "Model dilatih pada 272 data pengeluaran sintetis dengan 1 fitur (log_amount). Tidak mewakili transaksi riil organisasi dan tidak mempertimbangkan kategori, merchant, atau konteks kegiatan."
+}

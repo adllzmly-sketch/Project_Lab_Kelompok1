@@ -1,12 +1,9 @@
-import { DarkTheme, DefaultTheme, Stack } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useAppTheme, ThemePreferenceProvider } from '@/context/theme-context';
 
-import { ThemeProvider } from 'expo-router';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import { SQLiteProvider } from 'expo-sqlite';
 import { FinanceProvider } from '@/context/finance-context';
-import { DATABASE_NAME, initializeFinanceDatabase } from '@/context/finance-database';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -16,11 +13,9 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   return (
-    <SQLiteProvider databaseName={DATABASE_NAME} onInit={initializeFinanceDatabase}>
-      <ThemePreferenceProvider>
-        <ThemedRootLayout />
-      </ThemePreferenceProvider>
-    </SQLiteProvider>
+    <ThemePreferenceProvider>
+      <ThemedRootLayout />
+    </ThemePreferenceProvider>
   );
 }
 

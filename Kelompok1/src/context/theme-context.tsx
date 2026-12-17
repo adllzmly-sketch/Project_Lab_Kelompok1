@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { Appearance, Platform, useColorScheme } from 'react-native';
-import { useSQLiteContext } from 'expo-sqlite';
+import { supabase } from '@/lib/supabase';
 
 type ThemeMode = 'light' | 'dark';
 type ThemeContextValue = { colorScheme: ThemeMode; setColorScheme: (mode: ThemeMode) => Promise<void> };
@@ -9,28 +9,39 @@ const THEME_KEY = 'themeMode';
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemePreferenceProvider({ children }: { children: ReactNode }) {
-  const db = useSQLiteContext();
   const systemScheme = useColorScheme();
   const [colorScheme, setColorSchemeState] = useState<ThemeMode>(systemScheme === 'dark' ? 'dark' : 'light');
 
   useEffect(() => {
     let active = true;
-    db.getFirstAsync<{ value: string }>('SELECT value FROM preferences WHERE key = ?', THEME_KEY)
-      .then((row) => {
+    supabase
+      .from('preferences')
+      .select('value')
+      .eq('key', THEME_KEY)
+      .maybeSingle()
+      .then(({ data, error }) => {
         if (!active) return;
-        if (row?.value === 'light' || row?.value === 'dark') {
-          setColorSchemeState(row.value);
-          if (Platform.OS !== 'web') Appearance.setColorScheme(row.value);
+        if (error) {
+          console.error('Gagal membaca tema dari Supabase:', error);
+          return;
         }
-      })
-      .catch((error) => console.error('Gagal membaca tema dari SQLite:', error));
+        if (data?.value === 'light' || data?.value === 'dark') {
+          setColorSchemeState(data.value);
+          if (Platform.OS !== 'web') Appearance.setColorScheme(data.value);
+        }
+      });
     return () => { active = false; };
-  }, [db]);
+  }, []);
 
   const setColorScheme = async (mode: ThemeMode) => {
     setColorSchemeState(mode);
     if (Platform.OS !== 'web') Appearance.setColorScheme(mode);
-    await db.runAsync('INSERT OR REPLACE INTO preferences (key, value) VALUES (?, ?)', THEME_KEY, mode);
+    const { error } = await supabase
+      .from('preferences')
+      .upsert({ key: THEME_KEY, value: mode }, { onConflict: 'key' });
+    if (error) {
+      console.error('Gagal menyimpan tema ke Supabase:', error);
+    }
   };
 
   const value = useMemo(() => ({ colorScheme, setColorScheme }), [colorScheme]); // eslint-disable-line react-hooks/exhaustive-deps
