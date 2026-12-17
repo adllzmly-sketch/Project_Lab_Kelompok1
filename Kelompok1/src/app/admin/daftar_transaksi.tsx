@@ -34,7 +34,7 @@ export default function DaftarTransaksi() {
                 }}
                 style={[featureStyles.filterButton, filter === item && featureStyles.filterButtonSelected]}
               >
-                <Text style={featureStyles.filterText}>{item}</Text>
+                <Text style={[featureStyles.filterText, { color: filter === item ? '#FFFFFF' : '#0B1B3F' }]}>{item}</Text>
               </Pressable>
             ))}
           </View>

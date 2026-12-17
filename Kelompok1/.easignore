@@ -1,0 +1,19 @@
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+
+# Backend Python & virtual environments (tidak dibutuhkan di APK Android)
+ai_backend/
+**/.venv/
+**/.venv_tflite/
+**/__pycache__/
+
+# Dokumentasi & file sementara
+docs/
+.tmp_ai_test_build/
+.tmp_android_export/
+.tmp_web_export/
+*.log

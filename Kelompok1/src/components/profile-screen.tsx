@@ -27,14 +27,14 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
 
   const googleUser = !admin ? auth.currentUser : null;
 
-  const nama = googleUser?.displayName || account.name;
+  const nama = admin ? account.name : 'Anggota';
   const username = googleUser ? 'Akun Google' : account.username;
   const email = googleUser?.email || account.email;
   const profileImage = googleUser?.photoURL || account.photo || null;
   const [failedImageUri, setFailedImageUri] = useState<string | null>(null);
   const profileImageError = Boolean(profileImage && failedImageUri === profileImage);
 
-  const roleName = admin ? 'Administrator' : 'User / Anggota';
+  const roleName = admin ? 'Administrator' : 'Anggota';
   const [open, setOpen] = useState<Section | null>(null);
   const toggle = (section: Section) => setOpen((current) => (current === section ? null : section));
 
@@ -168,9 +168,10 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
                 <InfoRow label="Status" value="Aktif" last dark={isDarkMode} />
 
                 {!googleUser && (
-                  <Pressable onPress={handleOpenEdit} style={s.btnEdit}>
-                    <Ionicons name="create-outline" size={14} color={blue} />
+                  <Pressable onPress={handleOpenEdit} style={({ pressed }) => [s.btnEdit, pressed && { opacity: 0.7 }]} accessibilityRole="button">
+                    <Ionicons name="create-outline" size={17} color="#FFFFFF" />
                     <Text style={s.btnEditText}>Edit Nama & Username</Text>
+                    <Ionicons name="chevron-forward" size={16} color="#FFFFFF" />
                   </Pressable>
                 )}
               </View>
@@ -178,15 +179,14 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
           </MenuCard>
 
           <MenuCard icon="information-circle-outline" label="Tentang Aplikasi" expanded={open === 'tentang'} onPress={() => toggle('tentang')} dark={isDarkMode}>
-            <InfoRow label="Nama Aplikasi" value="KASINO" dark={isDarkMode} />
-            <InfoRow label="Kepanjangan" value="Kas Informasi Organisasi" dark={isDarkMode} />
+            <InfoRow label="Nama Aplikasi" value="KasOrmawa" dark={isDarkMode} />
             <InfoRow label="Versi" value={appVersion} dark={isDarkMode} />
             <Text style={[s.aboutText, isDarkMode && { color: '#c1ccdd' }]}>
               Aplikasi pencatatan dan pemantauan kas organisasi. Kamu dapat melihat ringkasan, riwayat transaksi, dan laporan keuangan organisasi dengan mudah dan transparan.
             </Text>
           </MenuCard>
 
-          {!admin ? (
+          {
             <View style={[s.themeRow, { backgroundColor: isDarkMode ? '#202b3e' : '#f8fafc', borderColor: isDarkMode ? '#38465e' : '#e2e8f0' }]}>
               <View style={s.themeInfo}>
                 <Text style={[s.themeTitle, { color: isDarkMode ? '#fff' : navy }]}>Mode {isDarkMode ? 'Gelap' : 'Terang'}</Text>
@@ -194,7 +194,7 @@ export function ProfileScreen({ role = 'admin' }: { role?: 'admin' | 'user' }) {
               </View>
               <Switch accessibilityLabel="Aktifkan mode gelap" value={isDarkMode} onValueChange={toggleTheme} trackColor={{ false: '#cbd5e1', true: blue }} thumbColor={isDarkMode ? '#fff' : '#f8fafc'} />
             </View>
-          ) : null}
+          }
 
           {admin ? <View style={s.profileSpacer} /> : null}
           <Pressable accessibilityRole="button" accessibilityLabel="Logout" onPress={() => setShowLogoutModal(true)} style={({ pressed }) => [s.logout, pressed && { opacity: 0.85 }]}>
@@ -292,8 +292,25 @@ const s = StyleSheet.create({
   btnCancel: { flex: 1, backgroundColor: '#94a3b8', paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
   btnCancelText: { color: '#fff', fontSize: 11, fontWeight: '700' },
 
-  btnEdit: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, paddingVertical: 8, borderWidth: 1, borderColor: blue, borderRadius: 8, backgroundColor: '#fff' },
-  btnEditText: { color: blue, fontSize: 11, fontWeight: '600' },
+  btnEdit: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: navy,
+    borderWidth: 1,
+    borderColor: navy,
+  },
+
+  btnEditText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
+  },
 
   logout: { marginTop: 32, height: 48, borderRadius: 12, backgroundColor: navy, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   logoutText: { color: '#fff', fontSize: 14, fontWeight: '700' },
