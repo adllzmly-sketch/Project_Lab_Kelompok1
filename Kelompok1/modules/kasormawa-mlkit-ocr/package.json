@@ -1,0 +1,7 @@
+{
+  "name": "kasormawa-mlkit-ocr",
+  "version": "1.0.0",
+  "description": "Local Expo module for on-device Google ML Kit OCR and PDF rendering",
+  "main": "index.ts",
+  "private": true
+}
