@@ -8,15 +8,15 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://recommendation-moment-ultimate-pickup.trycloudflare.com",
-        "EXPO_PUBLIC_AI_API_URL_WEB": "https://recommendation-moment-ultimate-pickup.trycloudflare.com"
+        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://worship-plc-variation-programming.trycloudflare.com",
+        "EXPO_PUBLIC_AI_API_URL_WEB": "https://worship-plc-variation-programming.trycloudflare.com"
       }
     },
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://recommendation-moment-ultimate-pickup.trycloudflare.com",
-        "EXPO_PUBLIC_AI_API_URL_WEB": "https://recommendation-moment-ultimate-pickup.trycloudflare.com"
+        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://worship-plc-variation-programming.trycloudflare.com",
+        "EXPO_PUBLIC_AI_API_URL_WEB": "https://worship-plc-variation-programming.trycloudflare.com"
       },
       "android": {
         "buildType": "apk"
@@ -25,8 +25,8 @@
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://recommendation-moment-ultimate-pickup.trycloudflare.com",
-        "EXPO_PUBLIC_AI_API_URL_WEB": "https://recommendation-moment-ultimate-pickup.trycloudflare.com"
+        "EXPO_PUBLIC_AI_API_URL_NATIVE": "https://worship-plc-variation-programming.trycloudflare.com",
+        "EXPO_PUBLIC_AI_API_URL_WEB": "https://worship-plc-variation-programming.trycloudflare.com"
       }
     }
   },
