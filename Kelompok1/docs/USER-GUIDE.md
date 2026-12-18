@@ -57,7 +57,7 @@
 - **Tautan Build EAS:** https://expo.dev/accounts/adell_zamalyaa/projects/Kelompok1/builds/45e2b542-0c01-4fbb-a83d-76580aa2610b
 - **Build ID:** `45e2b542-0c01-4fbb-a83d-76580aa2610b`
 - **Tanggal Build:** 18 Desember 2026
-- **Catatan Build:** Perbaikan deteksi anomali
+- **Catatan Build:** Perbaikan deteksi anomali dan menambahkan Supabase
 - **Versi:** `1.0.0`
 - **Perangkat yang Diuji:** HP Android & BlueStacks Desktop `16.0.3.1018 Android 16 (Beta)`
 
@@ -443,4 +443,4 @@ Aplikasi **KasOrmawa** membagi hak akses, navigasi menu samping (`☰`), dan tam
 
 | Versi | Tanggal | Perubahan |
 | :--- | :--- | :--- |
-| `1.0.0` | 18 Desember 2026 | Pembaruan rilis APK **KasOrmawa** versi `1.0.0` (EAS Build `45e2b542-0c01-4fbb-a83d-76580aa2610b`): perbaikan deteksi anomali. |
+| `1.0.0` | 18 Desember 2026 | Pembaruan rilis APK **KasOrmawa** versi `1.0.0` (EAS Build `45e2b542-0c01-4fbb-a83d-76580aa2610b`): perbaikan deteksi anomali dan menambahkan Supabase. |
